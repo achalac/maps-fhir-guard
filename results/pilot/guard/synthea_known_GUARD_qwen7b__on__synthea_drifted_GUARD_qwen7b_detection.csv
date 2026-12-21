@@ -1,0 +1,5 @@
+layer,n,errors,flagged,precision,recall,recall_severe
+layer 2,405,5,1,1.0,0.2,
+layer 3,405,5,2,1.0,0.4,
+layer 4,405,5,9,0.1111111111111111,0.2,
+any,405,5,10,0.2,0.4,

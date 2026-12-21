@@ -1,0 +1,28 @@
+mimic {'medication': {'source_rows': 18087, 'single_drug_orders': 12382, 'matched': 12382, 'kept': 10989, 'no_single_source_dose_or_start': 874, 'no_source_code': 12, 'reference_lacks_start_or_dose': 507}, 'lab': {'source_rows': 107727, 'numeric': 95246, 'matched': 95246, 'kept': 95246}}
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#noProviders for further details.
+synthea_A0 {'medication': {'source_rows': 32544, 'matched': 32456, 'kept_with_dose': 19135}, 'lab': {'source_rows': 175080, 'matched': 172273, 'kept_at_csv_precision': 171748}, 'allergy': {'source_rows': 1108, 'matched': 1108, 'no_known_allergy_added': 932}}
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#noProviders for further details.
+synthea_B0 {'medication': {'source_rows': 26055, 'matched': 25969, 'kept_with_dose': 15454}, 'lab': {'source_rows': 137407, 'matched': 135943, 'kept_at_csv_precision': 135739}, 'allergy': {'source_rows': 1237, 'matched': 1237, 'no_known_allergy_added': 894}}
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#noProviders for further details.
+synthea_B1 {'medication': {'source_rows': 30860, 'matched': 30776, 'kept_with_dose': 18947}, 'lab': {'source_rows': 144912, 'matched': 143378, 'kept_at_csv_precision': 142899}, 'allergy': {'source_rows': 1160, 'matched': 1160, 'no_known_allergy_added': 940}}
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#noProviders for further details.
+synthea_B2 {'medication': {'source_rows': 30411, 'matched': 30337, 'kept_with_dose': 17219}, 'lab': {'source_rows': 146703, 'matched': 145099, 'kept_at_csv_precision': 144790}, 'allergy': {'source_rows': 1248, 'matched': 1248, 'no_known_allergy_added': 908}}
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#noProviders for further details.
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#noProviders for further details.
+synthea_B3 {'medication': {'source_rows': 33059, 'matched': 32995, 'kept_with_dose': 17249}, 'lab': {'source_rows': 169128, 'matched': 166937, 'kept_at_csv_precision': 166559}, 'allergy': {'source_rows': 924, 'matched': 924, 'no_known_allergy_added': 977}}
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#noProviders for further details.
+synthea_B4 {'medication': {'source_rows': 28842, 'matched': 28746, 'kept_with_dose': 18276}, 'lab': {'source_rows': 130321, 'matched': 128862, 'kept_at_csv_precision': 128428}, 'allergy': {'source_rows': 1200, 'matched': 1200, 'no_known_allergy_added': 934}}

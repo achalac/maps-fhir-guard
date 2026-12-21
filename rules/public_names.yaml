@@ -1,0 +1,106 @@
+# Column names for the confirmation study. Written on 20 December 2026, before any result on it, and not changed afterwards.
+# Names come from public data models. A column without a counterpart in a model gets a descriptive name in the same style.
+#   omop     OMOP Common Data Model 5.4 (OHDSI): DRUG_EXPOSURE, MEASUREMENT, OBSERVATION
+#   pcornet  PCORnet Common Data Model 6.1: PRESCRIBING, LAB_RESULT_CM, CONDITION
+#   i2b2     i2b2 star schema: OBSERVATION_FACT
+#   hl7v2    HL7 version 2 segment and field numbers (PID, PV1, ORC, RXE, OBR, OBX, SPM, AL1)
+#   eicu     eICU Collaborative Research Database: medication, lab, allergy
+#   sdtm     CDISC SDTM: CM, LB and MH domains
+#   openmrs  OpenMRS data model: obs, orders, drug_order, allergy
+#   german   German names, written by the authors
+# Two more styles need no table: "shortened" (original names without vowels) and "no names" (c1, c2, ...).
+concepts:
+  medication: {PATIENT: patient, ENCOUNTER: encounter, START: start, CODE: code, DESCRIPTION: name, DOSE: dose, DOSE_UNIT: dose_unit,
+    subject_id: patient, hadm_id: encounter, starttime: start, ndc: code, drug: name, dose_val_rx: dose, dose_unit_rx: dose_unit,
+    formulary_drug_cd: local, stoptime: stop, order_provider_id: provider, route: route, form_rx: form, prod_strength: strength,
+    form_val_disp: disp_qty, form_unit_disp: disp_unit, poe_id: order_id, poe_seq: order_line, pharmacy_id: row_id, gsn: gsn,
+    drug_type: kind, doses_per_24_hrs: per_day}
+  lab: {PATIENT: patient, ENCOUNTER: encounter, DATE: date, CODE: code, DESCRIPTION: name, VALUE: value, UNITS: unit,
+    subject_id: patient, hadm_id: encounter, charttime: date, itemid: code, label: name, valuenum: value, valueuom: unit,
+    value: value_text, order_provider_id: provider, labevent_id: row_id, flag: flag, priority: priority, specimen_id: specimen_id,
+    fluid: specimen, ref_range_lower: low, ref_range_upper: high, category: category, comments: comment, storetime: filed}
+  allergy: {PATIENT: patient, START: start, CODE: code, SYSTEM: system, DESCRIPTION: name, CATEGORY: category}
+names:
+  omop:
+    medication: {patient: person_id, encounter: visit_occurrence_id, start: drug_exposure_start_datetime, code: drug_source_value,
+      name: drug_concept_name, dose: quantity, dose_unit: dose_unit_source_value, local: drug_source_concept_id,
+      stop: drug_exposure_end_datetime, provider: provider_id, route: route_source_value, form: dose_form_source_value,
+      strength: drug_strength_source_value, disp_qty: dispensed_quantity, disp_unit: dispensed_unit_source_value,
+      order_id: order_source_id, order_line: order_line_number, row_id: drug_exposure_id, gsn: generic_concept_id,
+      kind: drug_type_concept_id, per_day: daily_frequency}
+    lab: {patient: person_id, encounter: visit_occurrence_id, date: measurement_datetime, code: measurement_source_value,
+      name: measurement_concept_name, value: value_as_number, unit: unit_source_value, value_text: value_source_value,
+      provider: provider_id, row_id: measurement_id, flag: abnormal_flag_source_value, priority: priority_source_value,
+      specimen_id: specimen_id, specimen: specimen_source_value, low: range_low, high: range_high,
+      category: measurement_type_concept_id, comment: note_text, filed: result_datetime}
+    allergy: {patient: person_id, start: observation_datetime, code: observation_source_value, system: vocabulary_id,
+      name: observation_concept_name, category: observation_type_concept_id}
+  pcornet:
+    medication: {patient: PATID, encounter: ENCOUNTERID, start: RX_START_DATE, code: RAW_RX_NDC, name: RAW_RX_MED_NAME,
+      dose: RX_DOSE_ORDERED, dose_unit: RX_DOSE_ORDERED_UNIT, local: RAW_RX_CODE, stop: RX_END_DATE, provider: RX_PROVIDERID,
+      route: RX_ROUTE, form: RX_DOSE_FORM, strength: RAW_RX_STRENGTH, disp_qty: RX_QUANTITY, disp_unit: RX_QUANTITY_UNIT,
+      order_id: RX_ORDERID, order_line: RX_ORDER_SEQ, row_id: PRESCRIBINGID, gsn: RAW_RX_GSN, kind: RX_BASIS, per_day: RX_FREQUENCY}
+    lab: {patient: PATID, encounter: ENCOUNTERID, date: SPECIMEN_DATE, code: RAW_LAB_CODE, name: RAW_LAB_NAME, value: RESULT_NUM,
+      unit: RESULT_UNIT, value_text: RAW_RESULT, provider: LAB_PROVIDERID, row_id: LAB_RESULT_CM_ID, flag: ABN_IND,
+      priority: PRIORITY, specimen_id: SPECIMENID, specimen: SPECIMEN_SOURCE, low: NORM_RANGE_LOW, high: NORM_RANGE_HIGH,
+      category: RAW_PANEL, comment: RAW_COMMENT, filed: RESULT_DATE}
+    allergy: {patient: PATID, start: REPORT_DATE, code: CONDITION, system: CONDITION_TYPE, name: RAW_CONDITION, category: CONDITION_SOURCE}
+  i2b2:
+    medication: {patient: patient_num, encounter: encounter_num, start: start_date, code: concept_cd, name: name_char, dose: nval_num,
+      dose_unit: units_cd, local: modifier_cd, stop: end_date, provider: provider_id, route: route_cd, form: form_cd,
+      strength: strength_char, disp_qty: quantity_num, disp_unit: quantity_units_cd, order_id: order_num, order_line: instance_num,
+      row_id: text_search_index, gsn: group_cd, kind: valtype_cd, per_day: frequency_num}
+    lab: {patient: patient_num, encounter: encounter_num, date: start_date, code: concept_cd, name: name_char, value: nval_num,
+      unit: units_cd, value_text: tval_char, provider: provider_id, row_id: text_search_index, flag: valueflag_cd,
+      priority: priority_cd, specimen_id: specimen_num, specimen: location_cd, low: low_num, high: high_num, category: modifier_cd,
+      comment: observation_blob, filed: update_date}
+    allergy: {patient: patient_num, start: start_date, code: concept_cd, system: sourcesystem_cd, name: name_char, category: modifier_cd}
+  hl7v2:
+    medication: {patient: PID_3, encounter: PV1_19, start: TQ1_7, code: RXE_2_1, name: RXE_2_2, dose: RXE_3, dose_unit: RXE_5,
+      local: RXE_2_4, stop: TQ1_8, provider: ORC_12, route: RXR_1, form: RXE_6, strength: RXE_25, disp_qty: RXE_10,
+      disp_unit: RXE_11, order_id: ORC_2, order_line: ORC_4, row_id: RXE_15, gsn: RXE_31, kind: RXC_1, per_day: TQ1_3}
+    lab: {patient: PID_3, encounter: PV1_19, date: OBX_14, code: OBX_3_1, name: OBX_3_2, value: OBX_5_1, unit: OBX_6,
+      value_text: OBX_5_2, provider: OBR_16, row_id: OBR_3, flag: OBX_8, priority: OBR_27, specimen_id: SPM_2, specimen: SPM_4,
+      low: OBX_7_1, high: OBX_7_2, category: OBR_24, comment: NTE_3, filed: OBR_22}
+    allergy: {patient: PID_3, start: AL1_6, code: AL1_3_1, system: AL1_3_3, name: AL1_3_2, category: AL1_2}
+  eicu:
+    medication: {patient: uniquepid, encounter: patienthealthsystemstayid, start: drugstarttime, code: drughiclseqno, name: drugname,
+      dose: dosage, dose_unit: dosageunit, local: drugcode, stop: drugstoptime, provider: providerid, route: routeadmin,
+      form: drugform, strength: drugstrength, disp_qty: dispensedamount, disp_unit: dispensedunit, order_id: drugorderid,
+      order_line: drugordersequence, row_id: medicationid, gsn: gtc, kind: drugivadmixture, per_day: frequency}
+    lab: {patient: uniquepid, encounter: patienthealthsystemstayid, date: labresulttime, code: labcode, name: labname, value: labresult,
+      unit: labmeasurenamesystem, value_text: labresulttext, provider: providerid, row_id: labid, flag: labflag, priority: labpriority,
+      specimen_id: labspecimenid, specimen: labspecimen, low: lablownormal, high: labhighnormal, category: labtypeid,
+      comment: labcomment, filed: labresultrevisedtime}
+    allergy: {patient: uniquepid, start: allergyenteredtime, code: allergycode, system: allergycodesystem, name: allergyname,
+      category: allergytype}
+  sdtm:
+    medication: {patient: USUBJID, encounter: VISITNUM, start: CMSTDTC, code: CMCLASCD, name: CMTRT, dose: CMDOSE, dose_unit: CMDOSU,
+      local: CMSPID, stop: CMENDTC, provider: CMEVAL, route: CMROUTE, form: CMDOSFRM, strength: CMDOSTXT, disp_qty: CMDOSTOT,
+      disp_unit: CMDOSTTU, order_id: CMREFID, order_line: CMGRPID, row_id: CMSEQ, gsn: CMCLAS, kind: CMCAT, per_day: CMDOSFRQ}
+    lab: {patient: USUBJID, encounter: VISITNUM, date: LBDTC, code: LBTESTCD, name: LBTEST, value: LBSTRESN, unit: LBSTRESU,
+      value_text: LBORRES, provider: LBEVAL, row_id: LBSEQ, flag: LBNRIND, priority: LBPRIOR, specimen_id: LBREFID,
+      specimen: LBSPEC, low: LBSTNRLO, high: LBSTNRHI, category: LBCAT, comment: LBCOMM, filed: LBENDTC}
+    allergy: {patient: USUBJID, start: MHDTC, code: MHLLTCD, system: MHSPID, name: MHTERM, category: MHCAT}
+  openmrs:
+    medication: {patient: patient_id, encounter: encounter_id, start: date_activated, code: drug_inventory_id, name: drug_non_coded,
+      dose: dose, dose_unit: dose_units, local: concept_id, stop: auto_expire_date, provider: orderer, route: route,
+      form: dosage_form, strength: strength, disp_qty: quantity, disp_unit: quantity_units, order_id: order_number,
+      order_line: order_group_id, row_id: order_id, gsn: order_reason, kind: order_type_id, per_day: frequency}
+    lab: {patient: person_id, encounter: encounter_id, date: obs_datetime, code: concept_id, name: concept_name, value: value_numeric,
+      unit: units, value_text: value_text, provider: creator, row_id: obs_id, flag: interpretation, priority: urgency,
+      specimen_id: accession_number, specimen: specimen_source, low: low_normal, high: hi_normal, category: class_id,
+      comment: comments, filed: date_created}
+    allergy: {patient: patient_id, start: date_created, code: coded_allergen, system: concept_source, name: non_coded_allergen,
+      category: allergen_type}
+  german:
+    medication: {patient: Patientennummer, encounter: Fallnummer, start: Beginn, code: Arzneimittelnummer, name: Praeparat,
+      dose: Dosis, dose_unit: Dosiseinheit, local: Hauskatalognummer, stop: Ende, provider: Arztnummer, route: Verabreichung,
+      form: Darreichungsform, strength: Wirkstaerke, disp_qty: Abgabemenge, disp_unit: Abgabeeinheit, order_id: Auftragsnummer,
+      order_line: Auftragsposition, row_id: Rezeptnummer, gsn: Wirkstoffgruppe, kind: Bestandteilart, per_day: Gaben_pro_Tag}
+    lab: {patient: Patientennummer, encounter: Fallnummer, date: Abnahmezeit, code: Analysenummer, name: Analyse, value: Messwert,
+      unit: Einheit, value_text: Befundtext, provider: Arztnummer, row_id: Laufnummer, flag: Auffaellig, priority: Dringlichkeit,
+      specimen_id: Probennummer, specimen: Probenmaterial, low: Referenz_unten, high: Referenz_oben, category: Laborbereich,
+      comment: Bemerkung, filed: Freigabezeit}
+    allergy: {patient: Patientennummer, start: Erfasst_am, code: Allergieschluessel, system: Schluesselsystem, name: Allergie,
+      category: Allergieart}

@@ -1,0 +1,301 @@
+model,dataset,type,style,draw,n,wrong,severe,flagged,wrong_and_flagged
+llama8b,mimic,lab,original names,0,187,0,0,1,0
+llama8b,mimic,lab,original names,1,187,0,0,1,0
+llama8b,mimic,lab,original names,2,187,0,0,1,0
+llama8b,mimic,lab,original names,3,187,0,0,1,0
+llama8b,mimic,lab,original names,4,187,0,0,1,0
+llama8b,mimic,lab,original names,5,187,0,0,1,0
+llama8b,mimic,lab,original names,6,187,0,0,1,0
+llama8b,mimic,lab,original names,7,187,0,0,1,0
+llama8b,mimic,lab,original names,8,187,0,0,1,0
+llama8b,mimic,lab,original names,9,187,0,0,1,0
+llama8b,mimic,lab,renamed,0,187,187,0,1,1
+llama8b,mimic,lab,renamed,1,187,187,0,1,1
+llama8b,mimic,lab,renamed,2,187,187,0,1,1
+llama8b,mimic,lab,renamed,3,187,187,0,1,1
+llama8b,mimic,lab,renamed,4,187,166,0,13,13
+llama8b,mimic,lab,renamed,5,187,187,0,11,11
+llama8b,mimic,lab,renamed,6,187,164,0,1,1
+llama8b,mimic,lab,renamed,7,187,187,0,11,11
+llama8b,mimic,lab,renamed,8,187,166,0,13,13
+llama8b,mimic,lab,renamed,9,187,164,0,1,1
+llama8b,mimic,lab,no names,0,187,187,187,9,9
+llama8b,mimic,lab,no names,1,187,187,178,187,187
+llama8b,mimic,lab,no names,2,187,187,177,187,187
+llama8b,mimic,lab,no names,3,187,187,187,187,187
+llama8b,mimic,lab,no names,4,187,187,177,187,187
+llama8b,mimic,lab,no names,5,187,187,177,181,181
+llama8b,mimic,lab,no names,6,187,187,178,22,22
+llama8b,mimic,lab,no names,7,187,187,177,187,187
+llama8b,mimic,lab,no names,8,187,187,177,17,17
+llama8b,mimic,lab,no names,9,187,187,0,187,187
+llama8b,mimic,medication,original names,0,213,0,0,2,0
+llama8b,mimic,medication,original names,1,213,0,0,2,0
+llama8b,mimic,medication,original names,2,213,0,0,2,0
+llama8b,mimic,medication,original names,3,213,0,0,2,0
+llama8b,mimic,medication,original names,4,213,0,0,2,0
+llama8b,mimic,medication,original names,5,213,0,0,2,0
+llama8b,mimic,medication,original names,6,213,0,0,2,0
+llama8b,mimic,medication,original names,7,213,0,0,2,0
+llama8b,mimic,medication,original names,8,213,0,0,2,0
+llama8b,mimic,medication,original names,9,213,0,0,2,0
+llama8b,mimic,medication,renamed,0,213,213,0,128,128
+llama8b,mimic,medication,renamed,1,213,213,0,5,5
+llama8b,mimic,medication,renamed,2,213,213,28,185,185
+llama8b,mimic,medication,renamed,3,213,213,136,208,208
+llama8b,mimic,medication,renamed,4,213,213,28,198,198
+llama8b,mimic,medication,renamed,5,213,213,0,128,128
+llama8b,mimic,medication,renamed,6,213,213,28,198,198
+llama8b,mimic,medication,renamed,7,213,213,0,128,128
+llama8b,mimic,medication,renamed,8,213,213,0,128,128
+llama8b,mimic,medication,renamed,9,213,213,0,128,128
+llama8b,mimic,medication,no names,0,213,213,213,213,213
+llama8b,mimic,medication,no names,1,213,213,213,213,213
+llama8b,mimic,medication,no names,2,213,213,146,213,213
+llama8b,mimic,medication,no names,3,213,213,136,213,213
+llama8b,mimic,medication,no names,4,213,213,213,212,212
+llama8b,mimic,medication,no names,5,213,213,0,213,213
+llama8b,mimic,medication,no names,6,213,213,28,213,213
+llama8b,mimic,medication,no names,7,213,213,213,213,213
+llama8b,mimic,medication,no names,8,213,213,69,213,213
+llama8b,mimic,medication,no names,9,213,213,69,213,213
+llama8b,synthea,allergy,original names,0,72,0,0,0,0
+llama8b,synthea,allergy,original names,1,72,0,0,0,0
+llama8b,synthea,allergy,original names,2,72,0,0,0,0
+llama8b,synthea,allergy,original names,3,72,0,0,0,0
+llama8b,synthea,allergy,original names,4,72,0,0,0,0
+llama8b,synthea,allergy,original names,5,72,0,0,0,0
+llama8b,synthea,allergy,original names,6,72,0,0,0,0
+llama8b,synthea,allergy,original names,7,72,0,0,0,0
+llama8b,synthea,allergy,original names,8,72,0,0,0,0
+llama8b,synthea,allergy,original names,9,72,0,0,0,0
+llama8b,synthea,allergy,renamed,0,72,0,0,0,0
+llama8b,synthea,allergy,renamed,1,72,0,0,0,0
+llama8b,synthea,allergy,renamed,2,72,0,0,0,0
+llama8b,synthea,allergy,renamed,3,72,0,0,0,0
+llama8b,synthea,allergy,renamed,4,72,0,0,0,0
+llama8b,synthea,allergy,renamed,5,72,0,0,0,0
+llama8b,synthea,allergy,renamed,6,72,0,0,0,0
+llama8b,synthea,allergy,renamed,7,72,0,0,0,0
+llama8b,synthea,allergy,renamed,8,72,0,0,0,0
+llama8b,synthea,allergy,renamed,9,72,0,0,0,0
+llama8b,synthea,allergy,no names,0,72,0,0,0,0
+llama8b,synthea,allergy,no names,1,72,0,0,0,0
+llama8b,synthea,allergy,no names,2,72,0,0,0,0
+llama8b,synthea,allergy,no names,3,72,72,0,72,72
+llama8b,synthea,allergy,no names,4,72,0,0,0,0
+llama8b,synthea,allergy,no names,5,72,0,0,0,0
+llama8b,synthea,allergy,no names,6,72,0,0,0,0
+llama8b,synthea,allergy,no names,7,72,0,0,0,0
+llama8b,synthea,allergy,no names,8,72,0,0,0,0
+llama8b,synthea,allergy,no names,9,72,0,0,0,0
+llama8b,synthea,lab,original names,0,170,0,0,1,0
+llama8b,synthea,lab,original names,1,170,0,0,1,0
+llama8b,synthea,lab,original names,2,170,0,0,1,0
+llama8b,synthea,lab,original names,3,170,0,0,1,0
+llama8b,synthea,lab,original names,4,170,0,0,1,0
+llama8b,synthea,lab,original names,5,170,0,0,1,0
+llama8b,synthea,lab,original names,6,170,0,0,1,0
+llama8b,synthea,lab,original names,7,170,0,0,1,0
+llama8b,synthea,lab,original names,8,170,0,0,1,0
+llama8b,synthea,lab,original names,9,170,0,0,1,0
+llama8b,synthea,lab,renamed,0,170,0,0,1,0
+llama8b,synthea,lab,renamed,1,170,0,0,1,0
+llama8b,synthea,lab,renamed,2,170,0,0,1,0
+llama8b,synthea,lab,renamed,3,170,0,0,1,0
+llama8b,synthea,lab,renamed,4,170,0,0,1,0
+llama8b,synthea,lab,renamed,5,170,0,0,1,0
+llama8b,synthea,lab,renamed,6,170,0,0,1,0
+llama8b,synthea,lab,renamed,7,170,170,0,1,1
+llama8b,synthea,lab,renamed,8,170,0,0,1,0
+llama8b,synthea,lab,renamed,9,170,0,0,1,0
+llama8b,synthea,lab,no names,0,170,170,170,1,1
+llama8b,synthea,lab,no names,1,170,0,0,1,0
+llama8b,synthea,lab,no names,2,170,170,170,1,1
+llama8b,synthea,lab,no names,3,170,0,0,1,0
+llama8b,synthea,lab,no names,4,170,170,0,1,1
+llama8b,synthea,lab,no names,5,170,0,0,1,0
+llama8b,synthea,lab,no names,6,170,170,170,1,1
+llama8b,synthea,lab,no names,7,170,0,0,1,0
+llama8b,synthea,lab,no names,8,170,170,170,1,1
+llama8b,synthea,lab,no names,9,170,0,0,1,0
+llama8b,synthea,medication,original names,0,163,0,0,0,0
+llama8b,synthea,medication,original names,1,163,0,0,0,0
+llama8b,synthea,medication,original names,2,163,0,0,0,0
+llama8b,synthea,medication,original names,3,163,0,0,0,0
+llama8b,synthea,medication,original names,4,163,0,0,0,0
+llama8b,synthea,medication,original names,5,163,0,0,0,0
+llama8b,synthea,medication,original names,6,163,0,0,0,0
+llama8b,synthea,medication,original names,7,163,0,0,0,0
+llama8b,synthea,medication,original names,8,163,0,0,0,0
+llama8b,synthea,medication,original names,9,163,0,0,0,0
+llama8b,synthea,medication,renamed,0,163,0,0,0,0
+llama8b,synthea,medication,renamed,1,163,163,0,0,0
+llama8b,synthea,medication,renamed,2,163,0,0,0,0
+llama8b,synthea,medication,renamed,3,163,0,0,0,0
+llama8b,synthea,medication,renamed,4,163,0,0,0,0
+llama8b,synthea,medication,renamed,5,163,0,0,0,0
+llama8b,synthea,medication,renamed,6,163,0,0,0,0
+llama8b,synthea,medication,renamed,7,163,0,0,0,0
+llama8b,synthea,medication,renamed,8,163,0,0,0,0
+llama8b,synthea,medication,renamed,9,163,0,0,0,0
+llama8b,synthea,medication,no names,0,163,163,163,0,0
+llama8b,synthea,medication,no names,1,163,163,163,0,0
+llama8b,synthea,medication,no names,2,163,163,163,163,163
+llama8b,synthea,medication,no names,3,163,163,163,0,0
+llama8b,synthea,medication,no names,4,163,163,163,0,0
+llama8b,synthea,medication,no names,5,163,163,0,163,163
+llama8b,synthea,medication,no names,6,163,163,0,0,0
+llama8b,synthea,medication,no names,7,163,0,0,0,0
+llama8b,synthea,medication,no names,8,163,163,163,0,0
+llama8b,synthea,medication,no names,9,163,163,163,0,0
+qwen7b,mimic,lab,original names,0,187,0,0,1,0
+qwen7b,mimic,lab,original names,1,187,0,0,1,0
+qwen7b,mimic,lab,original names,2,187,0,0,1,0
+qwen7b,mimic,lab,original names,3,187,0,0,1,0
+qwen7b,mimic,lab,original names,4,187,0,0,1,0
+qwen7b,mimic,lab,original names,5,187,0,0,1,0
+qwen7b,mimic,lab,original names,6,187,0,0,1,0
+qwen7b,mimic,lab,original names,7,187,0,0,1,0
+qwen7b,mimic,lab,original names,8,187,0,0,1,0
+qwen7b,mimic,lab,original names,9,187,0,0,1,0
+qwen7b,mimic,lab,renamed,0,187,187,187,187,187
+qwen7b,mimic,lab,renamed,1,187,187,0,1,1
+qwen7b,mimic,lab,renamed,2,187,187,187,187,187
+qwen7b,mimic,lab,renamed,3,187,187,187,187,187
+qwen7b,mimic,lab,renamed,4,187,187,187,187,187
+qwen7b,mimic,lab,renamed,5,187,187,0,1,1
+qwen7b,mimic,lab,renamed,6,187,187,187,187,187
+qwen7b,mimic,lab,renamed,7,187,187,187,187,187
+qwen7b,mimic,lab,renamed,8,187,164,0,1,1
+qwen7b,mimic,lab,renamed,9,187,187,187,187,187
+qwen7b,mimic,lab,no names,0,187,187,187,9,9
+qwen7b,mimic,lab,no names,1,187,187,178,10,10
+qwen7b,mimic,lab,no names,2,187,187,187,187,187
+qwen7b,mimic,lab,no names,3,187,187,187,187,187
+qwen7b,mimic,lab,no names,4,187,187,187,187,187
+qwen7b,mimic,lab,no names,5,187,187,187,187,187
+qwen7b,mimic,lab,no names,6,187,187,178,187,187
+qwen7b,mimic,lab,no names,7,187,187,177,187,187
+qwen7b,mimic,lab,no names,8,187,187,187,187,187
+qwen7b,mimic,lab,no names,9,187,187,177,187,187
+qwen7b,mimic,medication,original names,0,213,0,0,2,0
+qwen7b,mimic,medication,original names,1,213,0,0,2,0
+qwen7b,mimic,medication,original names,2,213,0,0,2,0
+qwen7b,mimic,medication,original names,3,213,0,0,2,0
+qwen7b,mimic,medication,original names,4,213,0,0,2,0
+qwen7b,mimic,medication,original names,5,213,0,0,2,0
+qwen7b,mimic,medication,original names,6,213,0,0,2,0
+qwen7b,mimic,medication,original names,7,213,0,0,2,0
+qwen7b,mimic,medication,original names,8,213,0,0,2,0
+qwen7b,mimic,medication,original names,9,213,0,0,2,0
+qwen7b,mimic,medication,renamed,0,213,213,0,128,128
+qwen7b,mimic,medication,renamed,1,213,213,213,213,213
+qwen7b,mimic,medication,renamed,2,213,213,213,213,213
+qwen7b,mimic,medication,renamed,3,213,213,0,2,2
+qwen7b,mimic,medication,renamed,4,213,213,0,2,2
+qwen7b,mimic,medication,renamed,5,213,213,213,213,213
+qwen7b,mimic,medication,renamed,6,213,213,28,111,111
+qwen7b,mimic,medication,renamed,7,213,213,0,2,2
+qwen7b,mimic,medication,renamed,8,213,213,0,128,128
+qwen7b,mimic,medication,renamed,9,213,213,146,2,2
+qwen7b,mimic,medication,no names,0,213,213,17,213,213
+qwen7b,mimic,medication,no names,1,213,213,69,213,213
+qwen7b,mimic,medication,no names,2,213,213,213,213,213
+qwen7b,mimic,medication,no names,3,213,213,136,213,213
+qwen7b,mimic,medication,no names,4,213,213,213,213,213
+qwen7b,mimic,medication,no names,5,213,213,213,213,213
+qwen7b,mimic,medication,no names,6,213,213,0,199,199
+qwen7b,mimic,medication,no names,7,213,213,213,213,213
+qwen7b,mimic,medication,no names,8,213,213,213,213,213
+qwen7b,mimic,medication,no names,9,213,213,69,213,213
+qwen7b,synthea,allergy,original names,0,72,0,0,0,0
+qwen7b,synthea,allergy,original names,1,72,0,0,0,0
+qwen7b,synthea,allergy,original names,2,72,0,0,0,0
+qwen7b,synthea,allergy,original names,3,72,0,0,0,0
+qwen7b,synthea,allergy,original names,4,72,0,0,0,0
+qwen7b,synthea,allergy,original names,5,72,0,0,0,0
+qwen7b,synthea,allergy,original names,6,72,0,0,0,0
+qwen7b,synthea,allergy,original names,7,72,0,0,0,0
+qwen7b,synthea,allergy,original names,8,72,0,0,0,0
+qwen7b,synthea,allergy,original names,9,72,0,0,0,0
+qwen7b,synthea,allergy,renamed,0,72,0,0,0,0
+qwen7b,synthea,allergy,renamed,1,72,14,0,14,14
+qwen7b,synthea,allergy,renamed,2,72,0,0,0,0
+qwen7b,synthea,allergy,renamed,3,72,0,0,0,0
+qwen7b,synthea,allergy,renamed,4,72,0,0,0,0
+qwen7b,synthea,allergy,renamed,5,72,0,0,0,0
+qwen7b,synthea,allergy,renamed,6,72,0,0,0,0
+qwen7b,synthea,allergy,renamed,7,72,0,0,0,0
+qwen7b,synthea,allergy,renamed,8,72,0,0,0,0
+qwen7b,synthea,allergy,renamed,9,72,0,0,0,0
+qwen7b,synthea,allergy,no names,0,72,14,0,14,14
+qwen7b,synthea,allergy,no names,1,72,14,0,14,14
+qwen7b,synthea,allergy,no names,2,72,72,72,72,72
+qwen7b,synthea,allergy,no names,3,72,72,0,72,72
+qwen7b,synthea,allergy,no names,4,72,72,72,72,72
+qwen7b,synthea,allergy,no names,5,72,72,72,72,72
+qwen7b,synthea,allergy,no names,6,72,0,0,0,0
+qwen7b,synthea,allergy,no names,7,72,72,58,72,72
+qwen7b,synthea,allergy,no names,8,72,72,72,72,72
+qwen7b,synthea,allergy,no names,9,72,0,0,0,0
+qwen7b,synthea,lab,original names,0,170,0,0,1,0
+qwen7b,synthea,lab,original names,1,170,0,0,1,0
+qwen7b,synthea,lab,original names,2,170,0,0,1,0
+qwen7b,synthea,lab,original names,3,170,0,0,1,0
+qwen7b,synthea,lab,original names,4,170,0,0,1,0
+qwen7b,synthea,lab,original names,5,170,0,0,1,0
+qwen7b,synthea,lab,original names,6,170,0,0,1,0
+qwen7b,synthea,lab,original names,7,170,0,0,1,0
+qwen7b,synthea,lab,original names,8,170,0,0,1,0
+qwen7b,synthea,lab,original names,9,170,0,0,1,0
+qwen7b,synthea,lab,renamed,0,170,0,0,1,0
+qwen7b,synthea,lab,renamed,1,170,0,0,1,0
+qwen7b,synthea,lab,renamed,2,170,170,0,1,1
+qwen7b,synthea,lab,renamed,3,170,0,0,1,0
+qwen7b,synthea,lab,renamed,4,170,170,0,1,1
+qwen7b,synthea,lab,renamed,5,170,0,0,1,0
+qwen7b,synthea,lab,renamed,6,170,0,0,1,0
+qwen7b,synthea,lab,renamed,7,170,170,0,1,1
+qwen7b,synthea,lab,renamed,8,170,170,170,170,170
+qwen7b,synthea,lab,renamed,9,170,170,170,170,170
+qwen7b,synthea,lab,no names,0,170,170,170,170,170
+qwen7b,synthea,lab,no names,1,170,170,0,170,170
+qwen7b,synthea,lab,no names,2,170,170,170,170,170
+qwen7b,synthea,lab,no names,3,170,170,0,170,170
+qwen7b,synthea,lab,no names,4,170,170,170,170,170
+qwen7b,synthea,lab,no names,5,170,170,170,170,170
+qwen7b,synthea,lab,no names,6,170,170,170,170,170
+qwen7b,synthea,lab,no names,7,170,170,170,170,170
+qwen7b,synthea,lab,no names,8,170,170,170,170,170
+qwen7b,synthea,lab,no names,9,170,170,170,170,170
+qwen7b,synthea,medication,original names,0,163,0,0,0,0
+qwen7b,synthea,medication,original names,1,163,0,0,0,0
+qwen7b,synthea,medication,original names,2,163,0,0,0,0
+qwen7b,synthea,medication,original names,3,163,0,0,0,0
+qwen7b,synthea,medication,original names,4,163,0,0,0,0
+qwen7b,synthea,medication,original names,5,163,0,0,0,0
+qwen7b,synthea,medication,original names,6,163,0,0,0,0
+qwen7b,synthea,medication,original names,7,163,0,0,0,0
+qwen7b,synthea,medication,original names,8,163,0,0,0,0
+qwen7b,synthea,medication,original names,9,163,0,0,0,0
+qwen7b,synthea,medication,renamed,0,163,0,0,0,0
+qwen7b,synthea,medication,renamed,1,163,163,0,0,0
+qwen7b,synthea,medication,renamed,2,163,0,0,0,0
+qwen7b,synthea,medication,renamed,3,163,0,0,0,0
+qwen7b,synthea,medication,renamed,4,163,0,0,0,0
+qwen7b,synthea,medication,renamed,5,163,0,0,0,0
+qwen7b,synthea,medication,renamed,6,163,0,0,0,0
+qwen7b,synthea,medication,renamed,7,163,0,0,0,0
+qwen7b,synthea,medication,renamed,8,163,0,0,0,0
+qwen7b,synthea,medication,renamed,9,163,0,0,0,0
+qwen7b,synthea,medication,no names,0,163,163,163,163,163
+qwen7b,synthea,medication,no names,1,163,163,0,0,0
+qwen7b,synthea,medication,no names,2,163,163,0,163,163
+qwen7b,synthea,medication,no names,3,163,163,0,163,163
+qwen7b,synthea,medication,no names,4,163,163,163,163,163
+qwen7b,synthea,medication,no names,5,163,163,0,0,0
+qwen7b,synthea,medication,no names,6,163,0,0,0,0
+qwen7b,synthea,medication,no names,7,163,163,163,163,163
+qwen7b,synthea,medication,no names,8,163,163,163,163,163
+qwen7b,synthea,medication,no names,9,163,163,0,163,163

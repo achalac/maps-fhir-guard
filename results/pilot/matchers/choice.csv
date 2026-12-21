@@ -1,0 +1,16 @@
+setup,header,pick,sum,size
+COMA,both,best,70,100
+COMA,both,one to one,70,100
+COMA,key,best,70,100
+COMA,key,one to one,70,100
+COMA,meaning,best,90,100
+COMA,meaning,one to one,90,100
+Magneto,both,one to one,31,100
+Magneto,key,one to one,31,100
+Magneto,meaning,one to one,42,100
+Magneto + LLM,both,best,126,200
+Magneto + LLM,both,one to one,116,200
+Magneto + LLM,key,best,107,200
+Magneto + LLM,key,one to one,71,200
+Magneto + LLM,meaning,best,136,200
+Magneto + LLM,meaning,one to one,90,200

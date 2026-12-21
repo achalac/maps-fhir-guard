@@ -1,0 +1,7 @@
+dictionary,model,layouts,wrong_before,wrong_after,broken,unannounced,asked
+training patients,llama8b,400,174,46,0,0,171
+training patients,qwen32b,400,105,43,0,0,160
+training patients,qwen7b,400,179,49,0,0,160
+training sample,llama8b,400,179,271,139,160,166
+training sample,qwen32b,400,140,246,134,160,160
+training sample,qwen7b,400,217,254,105,159,161

@@ -1,0 +1,8 @@
+method,Qwen2.5 7B,Llama 3.1 8B,Qwen2.5 32B,sum,Qwen2.5 7B fixed / broken,Llama 3.1 8B fixed / broken,Qwen2.5 32B fixed / broken
+MAP,179,174,105,458.0,,,
+MAP + look again,169,164,95,428.0,12 / 2,10 / 0,15 / 5
+MAPR,165,129,78,372.0,14 / 0,45 / 0,27 / 0
+"MAPS, LLM start",48,46,43,137.0,131 / 0,128 / 0,62 / 0
+clusters better / worse,10 / 0,13 / 0,6 / 0,,,,
+"p, sign test (Holm)",0.00390625,0.000732421875,0.03125,,,,
+"p, McNemar (Holm)",6.612155723375366e-39,4.70197740328915e-38,3.0357660829594124e-18,,,,

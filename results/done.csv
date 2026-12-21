@@ -1,0 +1,241 @@
+scripts/04_convert.py --dataset mimic --condition known --model qwen7b --split test --setup B4,5100.1,0
+scripts/04_convert.py --dataset mimic --condition known --model llama8b --split test --setup B4,5719.4,0
+scripts/04_convert.py --dataset synthea --condition known --model qwen7b --split test --setup B4,6492.4,0
+scripts/04_convert.py --dataset synthea --condition known --model qwen7b --split test --setup GUARD,317.0,0
+scripts/04_convert.py --dataset synthea --condition known --model qwen7b --split test --setup B5,213.7,0
+scripts/04_convert.py --dataset synthea --condition known --model llama8b --split test --setup B4,7549.0,0
+scripts/04_convert.py --dataset mimic --condition known --model qwen7b --split test --setup GUARD,2525.5,0
+scripts/04_convert.py --dataset synthea --condition known --model llama8b --split test --setup GUARD,408.2,0
+scripts/04_convert.py --dataset mimic --condition known --model llama8b --split test --setup GUARD,2238.4,0
+scripts/04_convert.py --dataset mimic --condition known --model qwen7b --split test --setup B5,477.0,0
+scripts/04_convert.py --dataset synthea --condition known --model llama8b --split test --setup B5,180.6,0
+scripts/04_convert.py --dataset mimic --condition known --model llama8b --split test --setup B5,353.3,0
+scripts/04_convert.py --dataset mimic --condition drifted --model qwen7b --split test --setup B4,4755.6,0
+scripts/04_convert.py --dataset synthea --condition drifted --model qwen7b --split test --setup B4,6169.6,0
+scripts/04_convert.py --dataset mimic --condition drifted --model llama8b --split test --setup B4,5523.7,0
+scripts/04_convert.py --dataset synthea --condition drifted --model qwen7b --split test --setup GUARD,678.5,0
+scripts/04_convert.py --dataset synthea --condition drifted --model qwen7b --split test --setup B5,496.3,0
+scripts/04_convert.py --dataset synthea --condition drifted --model llama8b --split test --setup B4,7773.6,0
+scripts/04_convert.py --dataset synthea --condition drifted --model llama8b --split test --setup GUARD,1163.1,0
+scripts/04_convert.py --dataset synthea --condition drifted --model llama8b --split test --setup B5,768.1,0
+scripts/04_convert.py --dataset mimic --condition drifted --model llama8b --split test --setup GUARD,5030.5,0
+scripts/04_convert.py --dataset mimic --condition drifted --model qwen7b --split test --setup GUARD,7389.9,0
+scripts/04_convert.py --dataset synthea --condition legacy --model qwen7b --split test --setup B4,7127.5,0
+scripts/04_convert.py --dataset mimic --condition drifted --model llama8b --split test --setup B5,3220.9,0
+scripts/04_convert.py --dataset mimic --condition drifted --model qwen7b --split test --setup B5,1907.3,0
+scripts/04_convert.py --dataset synthea --condition legacy --model qwen7b --split test --setup GUARD,889.5,0
+scripts/04_convert.py --dataset synthea --condition legacy --model qwen7b --split test --setup B5,660.9,0
+scripts/04_convert.py --dataset synthea --condition legacy --model llama8b --split test --setup B4,7762.9,0
+scripts/04_convert.py --dataset mimic --condition legacy --model qwen7b --split test --setup B4,4532.8,0
+scripts/04_convert.py --dataset synthea --condition legacy --model llama8b --split test --setup GUARD,1216.3,0
+scripts/04_convert.py --dataset mimic --condition legacy --model llama8b --split test --setup B4,5062.6,0
+scripts/04_convert.py --dataset synthea --condition legacy --model llama8b --split test --setup B5,753.1,0
+scripts/04_convert.py --dataset synthea --condition headerless --model qwen7b --split test --setup B4,1540.1,0
+scripts/04_convert.py --dataset mimic --condition wide --model qwen7b --split test --setup B4,3248.7,0
+scripts/04_convert.py --setup B1 --dataset synthea --condition known,1.8,0
+scripts/04_convert.py --setup B1 --dataset synthea --condition drifted,1.6,0
+scripts/04_convert.py --setup B1 --dataset synthea --condition legacy,3.3,0
+scripts/04_convert.py --setup B1 --dataset synthea --condition headerless,1.7,0
+scripts/04_convert.py --setup B1 --dataset mimic --condition known,1.7,0
+scripts/04_convert.py --setup B1 --dataset mimic --condition drifted,1.7,0
+scripts/04_convert.py --setup B1 --dataset mimic --condition legacy,3.3,0
+scripts/04_convert.py --setup B1 --dataset mimic --condition wide,1.6,0
+scripts/04_convert.py --setup B1 --dataset mimic --condition headerless,1.7,0
+scripts/04c_map_layouts.py --model qwen7b,1174.8,0
+scripts/04c_map_layouts.py --model llama8b,1394.0,0
+scripts/04_convert.py --dataset mimic --condition known --model qwen7b --setup MAP,9.3,0
+scripts/04_convert.py --dataset synthea --condition known --model qwen7b --setup MAP,9.5,0
+scripts/04_convert.py --dataset mimic --condition known --model llama8b --setup MAP,10.4,0
+scripts/04_convert.py --dataset synthea --condition known --model llama8b --setup MAP,11.1,0
+scripts/04_convert.py --dataset synthea --condition known --model qwen7b --setup MAPR,8.4,0
+scripts/04_convert.py --dataset synthea --condition known --model llama8b --setup MAPR,9.7,0
+scripts/04_convert.py --dataset synthea --condition drifted --model qwen7b --setup MAP,9.0,0
+scripts/04_convert.py --dataset synthea --condition drifted --model llama8b --setup MAP,10.4,0
+scripts/04_convert.py --dataset mimic --condition known --model qwen7b --setup MAPR,23.6,0
+scripts/04_convert.py --dataset synthea --condition drifted --model qwen7b --setup MAPR,7.9,0
+scripts/04_convert.py --dataset mimic --condition known --model llama8b --setup MAPR,25.2,0
+scripts/04_convert.py --dataset mimic --condition drifted --model qwen7b --setup MAP,7.0,0
+scripts/04_convert.py --dataset synthea --condition drifted --model llama8b --setup MAPR,10.7,0
+scripts/04_convert.py --dataset mimic --condition drifted --model llama8b --setup MAP,9.3,0
+scripts/04_convert.py --dataset synthea --condition legacy --model qwen7b --setup MAP,16.2,0
+scripts/04_convert.py --dataset synthea --condition legacy --model llama8b --setup MAP,15.2,0
+scripts/04_convert.py --dataset mimic --condition drifted --model qwen7b --setup MAPR,22.3,0
+scripts/04_convert.py --dataset synthea --condition legacy --model qwen7b --setup MAPR,19.9,0
+scripts/04_convert.py --dataset mimic --condition drifted --model llama8b --setup MAPR,26.9,0
+scripts/04_convert.py --dataset synthea --condition headerless --model qwen7b --setup MAP,8.5,0
+scripts/04_convert.py --dataset synthea --condition legacy --model llama8b --setup MAPR,28.2,0
+scripts/04_convert.py --dataset synthea --condition headerless --model qwen7b --setup MAPR,8.6,0
+scripts/04_convert.py --dataset mimic --condition legacy --model qwen7b --setup MAP,30.4,0
+scripts/04_convert.py --dataset synthea --condition headerless --model llama8b --setup MAP,10.4,0
+scripts/04_convert.py --dataset mimic --condition legacy --model llama8b --setup MAP,33.7,0
+scripts/04_convert.py --dataset synthea --condition headerless --model llama8b --setup MAPR,10.1,0
+scripts/04_convert.py --dataset mimic --condition legacy --model llama8b --setup MAPR,73.7,0
+scripts/04_convert.py --dataset mimic --condition legacy --model qwen7b --setup MAPR,88.9,0
+scripts/04_convert.py --dataset mimic --condition wide --model qwen7b --setup MAP,7.8,0
+scripts/04_convert.py --dataset mimic --condition wide --model llama8b --setup MAP,16.8,0
+scripts/04_convert.py --dataset mimic --condition wide --model qwen7b --setup MAPR,21.0,0
+scripts/04_convert.py --dataset mimic --condition headerless --model qwen7b --setup MAP,8.6,0
+scripts/04_convert.py --dataset mimic --condition wide --model llama8b --setup MAPR,31.7,0
+scripts/04_convert.py --dataset mimic --condition headerless --model llama8b --setup MAP,8.8,0
+scripts/04_convert.py --dataset mimic --condition headerless --model qwen7b --setup MAPR,22.5,0
+scripts/04_convert.py --dataset mimic --condition headerless --model llama8b --setup MAPR,22.5,0
+scripts/04_convert.py --dataset synthea --condition known --model qwen7b --setup HYBRID --split test,287.0,0
+scripts/04_convert.py --dataset synthea --condition known --model llama8b --setup HYBRID --split test,342.3,0
+scripts/04_convert.py --dataset mimic --condition known --model llama8b --setup HYBRID --split test,343.9,0
+scripts/04_convert.py --dataset mimic --condition known --model qwen7b --setup HYBRID --split test,384.0,0
+scripts/04_convert.py --dataset synthea --condition drifted --model qwen7b --setup HYBRID --split test,266.0,0
+scripts/04_convert.py --dataset synthea --condition drifted --model llama8b --setup HYBRID --split test,311.7,0
+scripts/04_convert.py --dataset mimic --condition drifted --model qwen7b --setup HYBRID --split test,306.9,0
+scripts/04_convert.py --dataset mimic --condition drifted --model llama8b --setup HYBRID --split test,352.1,0
+scripts/04_convert.py --dataset synthea --condition legacy --model qwen7b --setup HYBRID --split test,242.9,0
+scripts/04_convert.py --dataset synthea --condition headerless --model qwen7b --setup HYBRID --split test,241.6,0
+scripts/04_convert.py --dataset mimic --condition legacy --model qwen7b --setup HYBRID --split test,487.4,0
+scripts/04_convert.py --dataset mimic --condition legacy --model llama8b --setup HYBRID --split test,1380.0,0
+scripts/04_convert.py --dataset synthea --condition legacy --model llama8b --setup HYBRID --split test,1422.1,0
+scripts/04_convert.py --dataset synthea --condition headerless --model llama8b --setup HYBRID --split test,251.9,0
+scripts/04_convert.py --dataset mimic --condition wide --model llama8b --setup HYBRID --split test,254.3,0
+scripts/04_convert.py --dataset mimic --condition wide --model qwen7b --setup HYBRID --split test,3936.4,0
+scripts/04_convert.py --dataset mimic --condition headerless --model llama8b --setup HYBRID --split test,4671.2,0
+scripts/04_convert.py --dataset mimic --condition headerless --model qwen7b --setup HYBRID --split test,5294.2,0
+scripts/04c_map_layouts.py --model qwen32b,5953.9,0
+scripts/04_convert.py --dataset synthea --condition headerless --model qwen7b --split test --setup GUARD,1071.6,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition headerless --model qwen7b --split test --setup B5,513.6,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition headerless --model llama8b --split test --setup B4,4707.2,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition headerless --model llama8b --split test --setup GUARD,1537.5,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition headerless --model llama8b --split test --setup B5,1114.7,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition legacy --model qwen7b --split test --setup GUARD,8511.6,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition legacy --model llama8b --split test --setup GUARD,8741.0,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition known --model qwen7b --split calibration --setup B4,7328.7,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition known --model qwen7b --split calibration --setup GUARD,420.1,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition legacy --model qwen7b --split test --setup B5,3098.0,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition legacy --model llama8b --split test --setup B5,3747.7,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition known --model qwen7b --split train --setup B4,3568.4,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition known --model qwen7b --split train --setup GUARD,254.5,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition wide --model llama8b --split test --setup B4,2705.3,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition known --model llama8b --split calibration --setup B4,7872.9,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition known --model llama8b --split calibration --setup GUARD,433.4,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition wide --model qwen7b --split test --setup GUARD,7093.6,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition known --model llama8b --split train --setup B4,4468.8,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition wide --model llama8b --split test --setup GUARD,4949.7,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition known --model llama8b --split train --setup GUARD,71.5,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition drifted --model qwen7b --split calibration --setup B4,7291.2,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition wide --model qwen7b --split test --setup B5,1789.5,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition drifted --model qwen7b --split calibration --setup GUARD,575.8,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition wide --model llama8b --split test --setup B5,1556.2,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition drifted --model qwen7b --split train --setup B4,3497.8,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition drifted --model qwen7b --split train --setup GUARD,293.7,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition headerless --model qwen7b --split test --setup B4,4416.0,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition headerless --model llama8b --split test --setup B4,6298.5,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition drifted --model llama8b --split calibration --setup B4,8594.5,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition headerless --model qwen7b --split test --setup GUARD,4324.5,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition headerless --model qwen7b --split test --setup B5,775.4,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition drifted --model llama8b --split calibration --setup GUARD,1236.2,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition known --model qwen7b --split calibration --setup B4,2530.3,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition known --model qwen7b --split calibration --setup GUARD,1668.3,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition headerless --model llama8b --split test --setup GUARD,6474.3,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition drifted --model llama8b --split train --setup B4,4452.4,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset synthea --condition drifted --model llama8b --split train --setup GUARD,678.5,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition known --model qwen7b --split train --setup B4,1026.5,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition headerless --model llama8b --split test --setup B5,1193.1,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition known --model qwen7b --split train --setup GUARD,740.8,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition drifted --model qwen7b --split calibration --setup B4,1314.4,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition known --model llama8b --split calibration --setup B4,1352.9,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition known --model llama8b --split train --setup B4,1088.5,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition known --model llama8b --split train --setup GUARD,453.9,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition drifted --model qwen7b --split calibration --setup GUARD,4325.5,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition drifted --model llama8b --split calibration --setup B4,2686.6,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition drifted --model qwen7b --split train --setup B4,993.0,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition drifted --model qwen7b --split train --setup GUARD,1925.7,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition drifted --model llama8b --split calibration --setup GUARD,2812.0,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition drifted --model llama8b --split train --setup B4,1074.7,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition drifted --model llama8b --split train --setup GUARD,1337.7,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04b_judge.py --run synthea_known_GUARD_qwen7b --model llama8b,1356.3,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04b_judge.py --run synthea_known_GUARD_llama8b --model qwen7b,1470.3,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04b_judge.py --run synthea_drifted_GUARD_qwen7b --model llama8b,1363.0,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04b_judge.py --run synthea_drifted_GUARD_llama8b --model qwen7b,1499.0,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04b_judge.py --run mimic_known_GUARD_qwen7b --model llama8b,956.1,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04b_judge.py --run mimic_drifted_GUARD_llama8b --model qwen7b,1034.9,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04b_judge.py --run mimic_drifted_GUARD_qwen7b --model llama8b,978.2,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04_convert.py --dataset mimic --condition known --model llama8b --split calibration --setup GUARD,1352.7,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04b_judge.py --run mimic_known_GUARD_llama8b --model qwen7b,1018.8,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04c_map_layouts.py --search,10.0,0,local,no GPU
+scripts/04c_map_layouts.py --score,4725.2,0,local,no GPU
+scripts/04_convert.py --setup MAPS --dataset synthea --condition known --model qwen7b,3.6,0,local,no GPU
+scripts/04_convert.py --setup MAPS --dataset synthea --condition drifted --model qwen7b,4.0,0,local,no GPU
+scripts/04_convert.py --setup MAPS --dataset synthea --condition legacy --model qwen7b,14.1,0,local,no GPU
+scripts/04_convert.py --setup MAPS --dataset synthea --condition headerless --model qwen7b,4.0,0,local,no GPU
+scripts/04_convert.py --setup MAPS --dataset mimic --condition known --model qwen7b,4.0,0,local,no GPU
+scripts/04_convert.py --setup MAPS --dataset mimic --condition drifted --model qwen7b,4.6,0,local,no GPU
+scripts/04_convert.py --setup MAPS --dataset mimic --condition legacy --model qwen7b,78.2,0,local,no GPU
+scripts/04_convert.py --setup MAPS --dataset mimic --condition wide --model qwen7b,11.0,0,local,no GPU
+scripts/04_convert.py --setup MAPS --dataset mimic --condition headerless --model qwen7b,14.6,0,local,no GPU
+scripts/04_convert.py --setup MAPS --dataset synthea --condition known --model llama8b,5.7,0,local,no GPU
+scripts/04_convert.py --setup MAPS --dataset synthea --condition drifted --model llama8b,4.2,0,local,no GPU
+scripts/04_convert.py --setup MAPS --dataset synthea --condition legacy --model llama8b,12.2,0,local,no GPU
+scripts/04_convert.py --setup MAPS --dataset synthea --condition headerless --model llama8b,4.0,0,local,no GPU
+scripts/04_convert.py --setup MAPS --dataset mimic --condition known --model llama8b,4.8,0,local,no GPU
+scripts/04_convert.py --setup MAPS --dataset mimic --condition drifted --model llama8b,9.9,0,local,no GPU
+scripts/04_convert.py --setup MAPS --dataset mimic --condition legacy --model llama8b,85.1,0,local,no GPU
+scripts/04_convert.py --setup MAPS --dataset mimic --condition wide --model llama8b,75.5,0,local,no GPU
+scripts/04_convert.py --setup MAPS --dataset mimic --condition headerless --model llama8b,13.6,0,local,no GPU
+scripts/05_score.py,4721.3,0,local,no GPU
+pilot: scripts/04d_matchers.py --retrieve,1351.2,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+pilot: scripts/04d_matchers.py --rerank qwen7b,2688.0,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+pilot: scripts/04d_matchers.py --rerank llama8b,3664.5,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+pilot: scripts/04d_matchers.py --choose,151.6,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04d_matchers.py --retrieve,3304.0,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04d_matchers.py --rerank qwen7b,2849.4,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04d_matchers.py --rerank llama8b,4072.3,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04d_matchers.py --rerank qwen32b,10579.4,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04g_external_table.py --ask llama8b,61.0,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04g_external_table.py --ask qwen7b,77.2,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04g_external_table.py --ask qwen32b,192.6,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+scripts/04d_matchers.py --search,800.0,0,kaggle CPU,CPU
+scripts/04d_matchers.py --score,1080.0,0,local,CPU
+scripts/04f_dictionary.py,1868.0,0,kaggle CPU,CPU
+scripts/04f_dictionary.py --score,5.0,0,local,CPU
+scripts/04g_external_table.py --score,760.0,0,local,CPU
+scripts/04d_matchers.py --records,169.8,0,kaggle,no GPU
+confirm: scripts/04d_matchers.py --retrieve,3564.7,0,kaggle,no GPU
+scripts/04_convert.py --setup MAGNETO --dataset synthea --condition known --split test,3.8,0,local,no GPU
+scripts/04_convert.py --setup MAGNETO --dataset synthea --condition drifted --split test,4.2,0,local,no GPU
+scripts/04_convert.py --setup MAGNETO --dataset synthea --condition legacy --split test,8.2,0,local,no GPU
+scripts/04_convert.py --setup MAGNETO --dataset synthea --condition headerless --split test,3.9,0,local,no GPU
+scripts/04_convert.py --setup MAGNETO --dataset mimic --condition known --split test,4.0,0,local,no GPU
+scripts/04_convert.py --setup MAGNETO --dataset mimic --condition drifted --split test,4.5,0,local,no GPU
+scripts/04_convert.py --setup MAGNETO --dataset mimic --condition legacy --split test,6.2,0,local,no GPU
+scripts/04_convert.py --setup MAGNETO --dataset mimic --condition wide --split test,4.2,0,local,no GPU
+scripts/04_convert.py --setup MAGNETO --dataset mimic --condition headerless --split test,4.6,0,local,no GPU
+scripts/04_convert.py --setup MAPS-MAGNETO --dataset synthea --condition known --split test,6.1,0,local,no GPU
+scripts/04_convert.py --setup MAPS-MAGNETO --dataset synthea --condition drifted --split test,8.4,0,local,no GPU
+scripts/04_convert.py --setup MAPS-MAGNETO --dataset synthea --condition legacy --split test,11.3,0,local,no GPU
+scripts/04_convert.py --setup MAPS-MAGNETO --dataset synthea --condition headerless --split test,7.8,0,local,no GPU
+scripts/04_convert.py --setup MAPS-MAGNETO --dataset mimic --condition known --split test,8.3,0,local,no GPU
+scripts/04_convert.py --setup MAPS-MAGNETO --dataset mimic --condition drifted --split test,8.3,0,local,no GPU
+scripts/04_convert.py --setup MAPS-MAGNETO --dataset mimic --condition legacy --split test,25.0,0,local,no GPU
+scripts/04_convert.py --setup MAPS-MAGNETO --dataset mimic --condition wide --split test,14.5,0,local,no GPU
+scripts/04_convert.py --setup MAPS-MAGNETO --dataset mimic --condition headerless --split test,12.4,0,local,no GPU
+scripts/04i_confirm.py --records,274.0,0,local,CPU
+confirm: scripts/04i_confirm.py --ablate,540.0,0,kaggle CPU,CPU
+confirm: scripts/04c_map_layouts.py --model qwen7b,884.6,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+confirm: scripts/04c_map_layouts.py --model llama8b,976.4,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+confirm: scripts/04d_matchers.py --rerank qwen7b,2478.6,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+confirm: scripts/04d_matchers.py --rerank llama8b,3129.4,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+confirm: scripts/04c_map_layouts.py --model qwen32b,4417.3,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+confirm: scripts/04d_matchers.py --rerank qwen32b,7770.0,0,kaggle,"Tesla T4 15.0 GB, Tesla T4 15.0 GB"
+confirm: scripts/04c_map_layouts.py --search,2663.0,0,local,no GPU
+confirm: scripts/04d_matchers.py --search,629.3,0,local,no GPU
+confirm: scripts/04i_confirm.py --score,991.8,0,local,no GPU
+scripts/04h_question_load.py,2.7,0,local,no GPU
+scripts/04h_question_load.py --time,229.2,0,local,no GPU
+scripts/04e_wrong_map_validity.py,223.1,0,local,no GPU
+scripts/06_guard.py --run synthea_known_GUARD_qwen7b --second-model qwen7b llama8b,12.1,0,local,no GPU
+scripts/06_guard.py --run synthea_known_GUARD_qwen7b --test-run synthea_drifted_GUARD_qwen7b --second-model qwen7b llama8b,7.5,0,local,no GPU
+scripts/06_guard.py --run synthea_known_GUARD_llama8b --second-model llama8b qwen7b,5.7,0,local,no GPU
+scripts/06_guard.py --run synthea_known_GUARD_llama8b --test-run synthea_drifted_GUARD_llama8b --second-model llama8b qwen7b,7.5,0,local,no GPU
+scripts/06_guard.py --run mimic_known_GUARD_qwen7b --second-model qwen7b llama8b,5.3,0,local,no GPU
+scripts/06_guard.py --run mimic_known_GUARD_qwen7b --test-run mimic_drifted_GUARD_qwen7b --second-model qwen7b llama8b,6.8,0,local,no GPU
+scripts/06_guard.py --run mimic_known_GUARD_llama8b --second-model llama8b qwen7b,5.2,0,local,no GPU
+scripts/06_guard.py --run mimic_known_GUARD_llama8b --test-run mimic_drifted_GUARD_llama8b --second-model llama8b qwen7b,7.0,0,local,no GPU
+scripts/07_report.py,97.1,0,local,no GPU
+scripts/08_paper.py,5.7,0,local,no GPU

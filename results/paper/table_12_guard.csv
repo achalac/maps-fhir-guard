@@ -1,0 +1,9 @@
+dataset,model,layout,target 1%: review / loss,target 2%: review / loss,target 5%: review / loss
+mimic,Qwen2.5 7B,known,100.0% / -,14.7% / 0.71%,0.9% / 3.81%
+mimic,Qwen2.5 7B,drifted,100.0% / -,30.4% / 1.64%,7.2% / 7.62%
+mimic,Llama 3.1 8B,known,100.0% / -,8.3% / 1.01%,2.4% / 3.00%
+mimic,Llama 3.1 8B,drifted,100.0% / -,21.6% / 1.62%,17.8% / 3.14%
+synthea,Qwen2.5 7B,known,0.4% / 0.00%,0.4% / 0.00%,0.4% / 0.00%
+synthea,Qwen2.5 7B,drifted,1.5% / 0.02%,1.5% / 0.02%,1.5% / 0.02%
+synthea,Llama 3.1 8B,known,0.5% / 0.00%,0.5% / 0.00%,0.5% / 0.00%
+synthea,Llama 3.1 8B,drifted,2.5% / 0.00%,2.5% / 0.00%,2.5% / 0.00%

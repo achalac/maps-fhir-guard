@@ -1,0 +1,19 @@
+"MAPS, LLM start",against,its model,clusters better,clusters worse,p,p_holm
+qwen7b,COMA,none,13,1,0.0018310546875,0.029296875
+qwen7b,COMA + search,none,2,5,0.453125,1.0
+qwen7b,Magneto,none,7,1,0.0703125,0.6875
+qwen7b,Magneto + search,none,0,6,0.03125,0.375
+qwen7b,Magneto + LLM,qwen7b,6,2,0.2890625,1.0
+qwen7b,Magneto + LLM + search,qwen7b,1,5,0.21875,1.0
+llama8b,COMA,none,14,0,0.0001220703125,0.002197265625
+llama8b,COMA + search,none,2,2,1.0,1.0
+llama8b,Magneto,none,8,0,0.0078125,0.1171875
+llama8b,Magneto + search,none,0,5,0.0625,0.6875
+llama8b,Magneto + LLM,llama8b,9,1,0.021484375,0.279296875
+llama8b,Magneto + LLM + search,llama8b,2,3,1.0,1.0
+qwen32b,COMA,none,13,0,0.000244140625,0.004150390625
+qwen32b,COMA + search,none,2,3,1.0,1.0
+qwen32b,Magneto,none,7,0,0.015625,0.21875
+qwen32b,Magneto + search,none,0,5,0.0625,0.6875
+qwen32b,Magneto + LLM,qwen32b,6,2,0.2890625,1.0
+qwen32b,Magneto + LLM + search,qwen32b,2,3,1.0,1.0

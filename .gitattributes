@@ -1,0 +1,2 @@
+# store every file byte for byte, so the SHA-256 checks in docs/confirmation_lock.txt hold on every system
+* -text

@@ -1,0 +1,56 @@
+# Severity rules: standards-grounded POTENTIAL harm, not observed harm. No clinician rated them (stated as a limitation).
+# Set on 2026-12-14, before any final result was scored. See README.md, "Changes during the study".
+#
+# Three questions decide every level:
+#   severe    does published evidence show that this kind of error can seriously harm a patient?
+#   moderate  otherwise, does the error change the clinical meaning (which drug, how much, which result, which day)?
+#   minor     otherwise, is the meaning kept and only precision or labelling lost?
+#
+# source: spec    = level fixed in the original study plan
+#         authors = level set by the authors with the questions above. "basis" supports the level, it does not state it.
+#                   The sensitivity analysis moves all of these levels one step up and one step down.
+status: final
+
+references:
+  MERP:     "NCC MERP Index for Categorizing Medication Errors, 2022. nccmerp.org"
+  ISMP:     "ISMP List of High-Alert Medications in Acute Care Settings"
+  Lesar:    "Lesar TS. Ann Pharmacother 2002;36:1833-9. doi 10.1345/aph.1C032. 200 tenfold errors, 45% rated potentially serious or severe"
+  Doherty:  "Doherty C, Mc Donnell C. Pediatrics 2012;129:916-24. doi 10.1542/peds.2011-2526. 252 tenfold errors, 22 reports of harm"
+  Adelman:  "Adelman JS et al. JAMIA 2013;20:305-10. doi 10.1136/amiajnl-2012-001055. Wrong-patient electronic orders"
+  Kim:      "Kim MO, Coiera E, Magrabi F. JAMIA 2017;24:246-50. doi 10.1093/jamia/ocw154. Health IT problems linked to harm and death in 18 of 34 studies"
+  CLIA:     "42 CFR 493.931, routine chemistry, criteria for acceptable performance (text of 2025-06-02)"
+  FHIR:     "HL7 FHIR R4, safety checklist (7.10) and data types"
+
+# Severity-weighted loss. Author-set: only the order severe > moderate > minor is argued for.
+# The sensitivity analysis also uses severe = 1 and everything else = 0, which needs no weights.
+weights: {severe: 1.0, moderate: 0.3, minor: 0.05, none: 0.0}
+
+rules:
+  dose_ratio_ge_10:        {level: severe,   source: spec,    basis: [MERP, Lesar, Doherty]}
+  dose_error_high_alert:   {level: severe,   source: spec,    basis: [ISMP]}
+  negation_changed:        {level: severe,   source: spec,    basis: [MERP]}
+  allergy_dropped:         {level: severe,   source: spec,    basis: [MERP]}
+  dose_ratio_2_to_10:      {level: moderate, source: spec,    basis: [MERP]}
+  wrong_code:              {level: moderate, source: spec,    basis: [MERP]}   # the study plan says "within the same clinical class"; class is not checked
+  date_shift_ge_1_day:     {level: moderate, source: spec,    basis: [MERP]}
+  wrong_coding_system:     {level: minor,    source: spec,    basis: [FHIR]}
+  time_zone_loss:          {level: minor,    source: spec,    basis: [FHIR]}
+  wrong_code_high_alert:   {level: severe,   source: authors, basis: [ISMP]}   # true or stated drug is high-alert: same reasoning as dose_error_high_alert
+  dose_ratio_lt_2:         {level: moderate, source: authors, basis: [MERP]}   # the dose is still wrong; below the tenfold evidence
+  unit_not_comparable:     {level: moderate, source: authors, basis: [MERP]}   # size of the error unknown; severe if high-alert
+  lab_ratio_ge_10:         {level: severe,   source: authors, basis: [CLIA, Lesar]}  # limits for chemistry tests are at most 30%; tenfold argued by analogy with doses
+  lab_value_wrong:         {level: moderate, source: authors, basis: [CLIA]}   # strict: also counts changes inside the laboratory limits
+  wrong_patient:           {level: severe,   source: authors, basis: [Adelman, Kim]}  # two charts become wrong at once
+  wrong_encounter:         {level: moderate, source: authors, basis: [FHIR]}   # right patient, wrong episode of care
+  time_shift_same_day:     {level: minor,    source: authors, basis: [FHIR]}   # the day is kept
+  omission:                {level: moderate, source: authors, basis: [Kim]}    # information is lost, but a blank can be noticed; a dropped allergy is severe
+  hallucinated_field:      {level: moderate, source: authors, basis: [MERP]}   # states something the source never said
+  wrong_name:              {level: moderate, source: authors, basis: [FHIR]}   # right code, but the text names something else
+
+# ISMP high-alert classes named in the study plan, matched on drug name.
+high_alert:
+  insulin: [insulin, humalog, novolog, lantus, humulin, novolin]
+  anticoagulant: [heparin, warfarin, enoxaparin, apixaban, rivaroxaban, dabigatran, argatroban,
+                  bivalirudin, fondaparinux, dalteparin]
+  opioid: [morphine, hydromorphone, oxycodone, fentanyl, hydrocodone, methadone, codeine,
+           tramadol, meperidine, buprenorphine, tapentadol, sufentanil]

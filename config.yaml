@@ -1,0 +1,71 @@
+# All study settings live here. Paths are relative to the project root.
+seed: 2026
+
+# Limits for Synthea and the validator. Raise them on a workstation. Run one step at a time.
+java: {memory: 3g, cores: 2}
+
+synthea:
+  end_date: "20261201"
+  years_of_history: 5
+  # Cohorts are generated in batches and compacted, because raw FHIR needs ~0.6 MB per patient.
+  batch_size: 1000
+  cohorts:
+    A: {patients: 1000, seed: 101, state: Massachusetts}
+    B: {patients: 5000, seed: 202, state: California}
+
+sampling:
+  # Records per dataset and type used in an experiment condition.
+  synthea: {medication: 1500, lab: 1500, allergy: 600}
+  mimic: {medication: 1500, lab: 1500}
+  # Share of PATIENTS in each split (never split one patient across sets).
+  splits: {train: 0.2, calibration: 0.4, test: 0.4}
+
+# Development sample (scripts/03b), drawn from train-split patients only. Never used for paper results.
+pilot_sampling:
+  synthea: {medication: 400, lab: 400, allergy: 200}
+  mimic: {medication: 500, lab: 500}
+
+validator:
+  fhir_version: "4.0.1"
+  terminology_server: "n/a"     # "n/a" = offline; codes are then checked by Layer 2
+
+# Any OpenAI-compatible endpoint: llama.cpp server, Ollama, vLLM or a commercial API.
+# api_key_env is the NAME of an environment variable, never the key itself.
+models:
+  pilot:
+    base_url: http://127.0.0.1:8080/v1
+    name: qwen2.5-1.5b-instruct-q4_k_m
+    api_key_env: ""
+  second:
+    base_url: http://127.0.0.1:8081/v1
+    name: llama-3.2-1b-instruct-q4_k_m
+    api_key_env: ""
+  # Served by vLLM on Kaggle, one model per T4. The two families check each other (Layer 4 and judge).
+  qwen7b:
+    base_url: http://127.0.0.1:8001/v1
+    name: Qwen/Qwen2.5-7B-Instruct-AWQ
+    api_key_env: ""
+  llama8b:
+    base_url: http://127.0.0.1:8002/v1
+    name: hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4
+    api_key_env: ""
+  # Both T4 cards together, column maps only: does a much larger model remove the problem?
+  qwen32b:
+    base_url: http://127.0.0.1:8003/v1
+    name: Qwen/Qwen2.5-32B-Instruct-AWQ
+    api_key_env: ""
+
+conversion:
+  workers: 1                    # parallel requests. Use 1 on a laptop, 16 to 32 with vLLM on a T4
+  max_tokens: 1000
+  temperature: 0.0
+  sample_temperature: 0.7       # used only for the extra samples of Layer 4
+  agreement_samples: 2
+  max_retries: 3                # B5 feedback loop and FHIR-Guard repair
+
+risk:
+  target: 0.01                  # main tolerated severity-weighted loss in accepted records
+  targets: [0.01, 0.02, 0.05, 0.10]   # levels of the review-workload curve
+  delta: 0.10                   # guarantee holds with probability >= 1 - delta
+  # 1% at 90% confidence needs >= 230 accepted, error-free records, so 50-100 cannot certify it.
+  recalibration_sizes: [50, 100, 300]

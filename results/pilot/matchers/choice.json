@@ -1,0 +1,14 @@
+{
+ "COMA": {
+  "header": "both",
+  "pick": "best"
+ },
+ "Magneto": {
+  "header": "both",
+  "pick": "one to one"
+ },
+ "Magneto + LLM": {
+  "header": "key",
+  "pick": "one to one"
+ }
+}

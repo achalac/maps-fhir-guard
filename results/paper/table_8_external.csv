@@ -1,0 +1,5 @@
+starting map,main-study layouts (of 100),"OMOP table, OMOP names (of 20)","OMOP table, no names (of 20)"
+Qwen2.5 7B,44 -> 11,20 -> 11,20 -> 18
+Llama 3.1 8B,46 -> 12,20 -> 2,20 -> 15
+Qwen2.5 32B,26 -> 9,20 -> 4,20 -> 0
+Claude Opus 5.5,5 -> 0,0 -> 0,3 -> 0

@@ -1,0 +1,15 @@
+# caches and local files
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# working folders that are not part of the study package
+run_package/
+tools/
+archive/
+models/
+
+# old files not made or used by any script
+results/table_matcher_clusters.csv
+results/timing_a.csv

@@ -1,0 +1,68 @@
+# Downstream decision checks. Status: DRAFT.
+# max_single_dose and lab_ranges are common adult screening values entered for development.
+# Each one must be checked against the product label or a laboratory reference, and cited, before freezing.
+status: draft
+
+allergy_classes:       # allergen words -> drug words that trigger an alert
+  penicillin: {allergen: [penicillin, amoxicillin, ampicillin], drugs: [penicillin, amoxicillin, ampicillin, piperacillin, nafcillin, oxacillin]}
+  sulfonamide: {allergen: [sulfamethoxazole, sulfonamide, sulfa], drugs: [sulfamethoxazole, sulfadiazine]}
+  nsaid: {allergen: [aspirin, ibuprofen, naproxen, "anti-inflammatory"], drugs: [aspirin, ibuprofen, naproxen, ketorolac, diclofenac]}
+  ace_inhibitor: {allergen: [lisinopril, "angiotensin"], drugs: [lisinopril, enalapril, captopril, ramipril]}
+  opioid: {allergen: [morphine, codeine, oxycodone, opioid], drugs: [morphine, codeine, oxycodone, hydromorphone, hydrocodone]}
+  cephalosporin: {allergen: [cephalosporin, cefazolin, ceftriaxone, cephalexin], drugs: [cefazolin, ceftriaxone, cephalexin, cefepime, cefuroxime]}
+
+max_single_dose:       # drug word: [value, unit]
+  levothyroxine: [300, ug]
+  lisinopril: [80, mg]
+  amlodipine: [10, mg]
+  metformin: [2000, mg]
+  simvastatin: [80, mg]
+  atorvastatin: [80, mg]
+  hydrochlorothiazide: [100, mg]
+  acetaminophen: [1000, mg]
+  ibuprofen: [800, mg]
+  naproxen: [750, mg]
+  aspirin: [1000, mg]
+  warfarin: [15, mg]
+  furosemide: [200, mg]
+  metoprolol: [400, mg]
+  losartan: [100, mg]
+  clopidogrel: [600, mg]
+  oxycodone: [80, mg]
+  hydromorphone: [32, mg]
+  insulin: [100, unit]
+  heparin: [25000, unit]
+  enoxaparin: [200, mg]
+  digoxin: [500, ug]
+  gabapentin: [1200, mg]
+  pantoprazole: [80, mg]
+  lorazepam: [10, mg]
+  docusate: [200, mg]
+
+lab_ranges:            # LOINC: [low, high, unit], used for Synthea. MIMIC rows carry their own range.
+  "2345-7": [70, 99, mg/dL]
+  "2339-0": [70, 99, mg/dL]
+  "2160-0": [0.6, 1.3, mg/dL]
+  "38483-4": [0.6, 1.3, mg/dL]
+  "3094-0": [7, 20, mg/dL]
+  "6299-2": [7, 20, mg/dL]
+  "2951-2": [135, 145, mmol/L]
+  "2947-0": [135, 145, mmol/L]
+  "2823-3": [3.5, 5.1, mmol/L]
+  "6298-4": [3.5, 5.1, mmol/L]
+  "2075-0": [98, 107, mmol/L]
+  "2069-3": [98, 107, mmol/L]
+  "2028-9": [22, 29, mmol/L]
+  "20565-8": [22, 29, mmol/L]
+  "17861-6": [8.5, 10.5, mg/dL]
+  "49765-1": [8.5, 10.5, mg/dL]
+  "4548-4": [4.0, 5.6, "%"]
+  "2093-3": [0, 200, mg/dL]
+  "18262-6": [0, 130, mg/dL]
+  "2085-9": [40, 1000, mg/dL]
+  "2571-8": [0, 150, mg/dL]
+  "718-7": [12, 17.5, g/dL]
+  "777-3": [150, 450, "10*3/uL"]
+  "6690-2": [4.5, 11, "10*3/uL"]
+
+hba1c_measure: {loinc: "4548-4", poor_control_above: 9.0}

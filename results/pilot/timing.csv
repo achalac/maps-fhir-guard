@@ -1,0 +1,109 @@
+step,seconds,exit
+scripts/04_convert.py --setup B1 --dataset synthea --condition known,1.2,0
+scripts/04_convert.py --setup B1 --dataset synthea --condition drifted,1.0,0
+scripts/04_convert.py --setup B1 --dataset synthea --condition legacy,1.7,0
+scripts/04_convert.py --setup B1 --dataset synthea --condition headerless,1.1,0
+scripts/04_convert.py --setup B1 --dataset mimic --condition known,1.1,0
+scripts/04_convert.py --setup B1 --dataset mimic --condition drifted,1.1,0
+scripts/04_convert.py --setup B1 --dataset mimic --condition legacy,1.7,0
+scripts/04_convert.py --setup B1 --dataset mimic --condition wide,1.1,0
+scripts/04_convert.py --setup B1 --dataset mimic --condition headerless,1.1,0
+scripts/04_convert.py --dataset mimic --condition known --model qwen7b --setup MAP,12.2,0
+scripts/04_convert.py --dataset mimic --condition known --model llama8b --setup MAP,12.4,0
+scripts/04_convert.py --dataset mimic --condition known --model llama8b --setup HYBRID,160.3,0
+scripts/04_convert.py --dataset mimic --condition known --model qwen7b --setup HYBRID,161.0,0
+scripts/04_convert.py --dataset mimic --condition drifted --model qwen7b --setup MAP,9.9,0
+scripts/04_convert.py --dataset mimic --condition drifted --model llama8b --setup MAP,16.0,0
+scripts/04_convert.py --dataset mimic --condition drifted --model qwen7b --setup HYBRID,134.2,0
+scripts/04_convert.py --dataset mimic --condition legacy --model qwen7b --setup MAP,16.8,0
+scripts/04c_map_layouts.py --model qwen7b,530.5,0
+scripts/04_convert.py --dataset synthea --condition known --model qwen7b --setup MAP,20.4,0
+scripts/04_convert.py --dataset synthea --condition known --model qwen7b --setup HYBRID,142.7,0
+scripts/04_convert.py --dataset mimic --condition legacy --model qwen7b --setup HYBRID,360.6,0
+scripts/04_convert.py --dataset synthea --condition drifted --model qwen7b --setup MAP,10.6,0
+scripts/04_convert.py --dataset mimic --condition wide --model qwen7b --setup MAP,9.6,0
+scripts/04_convert.py --dataset synthea --condition drifted --model qwen7b --setup HYBRID,296.7,0
+scripts/04_convert.py --dataset synthea --condition legacy --model qwen7b --setup MAP,63.8,0
+scripts/04_convert.py --dataset synthea --condition legacy --model qwen7b --setup HYBRID,275.7,0
+scripts/04_convert.py --dataset synthea --condition headerless --model qwen7b --setup MAP,66.4,0
+scripts/04_convert.py --dataset synthea --condition headerless --model qwen7b --setup HYBRID,273.2,0
+scripts/04c_map_layouts.py --model llama8b,1923.4,0
+scripts/04_convert.py --dataset synthea --condition known --model llama8b --setup MAP,68.5,0
+scripts/04_convert.py --dataset synthea --condition known --model llama8b --setup HYBRID,297.1,0
+scripts/04_convert.py --dataset synthea --condition drifted --model llama8b --setup MAP,20.3,0
+scripts/04_convert.py --dataset mimic --condition drifted --model llama8b --setup HYBRID,2228.0,0
+scripts/04_convert.py --dataset mimic --condition legacy --model llama8b --setup MAP,16.4,0
+scripts/04_convert.py --dataset synthea --condition drifted --model llama8b --setup HYBRID,170.5,0
+scripts/04_convert.py --dataset synthea --condition legacy --model llama8b --setup MAP,104.7,0
+scripts/04_convert.py --dataset mimic --condition wide --model qwen7b --setup HYBRID,1916.7,0
+scripts/04_convert.py --dataset mimic --condition headerless --model qwen7b --setup MAP,56.0,0
+scripts/04_convert.py --dataset synthea --condition legacy --model llama8b --setup HYBRID,1248.7,0
+scripts/04_convert.py --dataset synthea --condition headerless --model llama8b --setup MAP,70.8,0
+scripts/04_convert.py --dataset synthea --condition headerless --model llama8b --setup HYBRID,290.7,0
+scripts/04_convert.py --dataset mimic --condition legacy --model llama8b --setup HYBRID,2814.7,0
+scripts/04_convert.py --dataset mimic --condition wide --model llama8b --setup MAP,62.4,0
+scripts/04_convert.py --dataset synthea --condition known --model qwen7b --setup B4,4867.4,0
+scripts/04_convert.py --dataset synthea --condition known --model qwen7b --setup GUARD,289.9,0
+scripts/04_convert.py --dataset mimic --condition headerless --model qwen7b --setup HYBRID,4216.5,0
+scripts/04b_judge.py --run synthea_known_GUARD_qwen7b --model llama8b,1462.1,0
+scripts/04_convert.py --dataset synthea --condition known --model qwen7b --split test --setup B5,150.9,0
+scripts/04_convert.py --dataset mimic --condition known --model qwen7b --setup B4,1978.0,0
+scripts/04_convert.py --dataset synthea --condition known --model qwen7b --split test --setup B2,1117.0,0
+scripts/04_convert.py --dataset mimic --condition wide --model llama8b --setup HYBRID,4651.5,0
+scripts/04_convert.py --dataset mimic --condition headerless --model llama8b --setup MAP,42.2,0
+scripts/04_convert.py --dataset mimic --condition known --model qwen7b --setup GUARD,1291.4,0
+scripts/04_convert.py --dataset synthea --condition known --model llama8b --setup B4,6123.1,0
+scripts/04_convert.py --dataset synthea --condition known --model qwen7b --split test --setup B3,751.4,0
+scripts/04_convert.py --dataset synthea --condition known --model qwen7b --split test --setup B3R,184.7,0
+scripts/04b_judge.py --run mimic_known_GUARD_qwen7b --model llama8b,370.6,0
+scripts/04_convert.py --dataset synthea --condition known --model llama8b --setup GUARD,542.8,0
+scripts/04_convert.py --dataset mimic --condition known --model qwen7b --split test --setup B5,328.0,0
+scripts/04b_judge.py --run synthea_known_GUARD_llama8b --model qwen7b,406.3,0
+scripts/04_convert.py --dataset synthea --condition known --model llama8b --split test --setup B5,27.2,0
+scripts/04_convert.py --dataset mimic --condition known --model qwen7b --split test --setup B2,1935.1,0
+scripts/04_convert.py --dataset synthea --condition drifted --model qwen7b --setup B4,2990.3,0
+scripts/04_convert.py --dataset mimic --condition headerless --model llama8b --setup HYBRID,3580.4,0
+scripts/04_convert.py --dataset mimic --condition known --model qwen7b --split test --setup B3,931.6,0
+scripts/04_convert.py --dataset synthea --condition drifted --model qwen7b --setup GUARD,263.8,0
+scripts/04_convert.py --dataset mimic --condition known --model qwen7b --split test --setup B3R,424.6,0
+scripts/04b_judge.py --run synthea_drifted_GUARD_qwen7b --model llama8b,425.4,0
+scripts/04_convert.py --dataset synthea --condition drifted --model qwen7b --split test --setup B5,225.3,0
+scripts/04_convert.py --dataset synthea --condition known --model llama8b --split test --setup B2,3386.4,0
+scripts/04_convert.py --dataset synthea --condition drifted --model qwen7b --split test --setup B2,1258.7,0
+scripts/04_convert.py --dataset synthea --condition known --model llama8b --split test --setup B3,1500.2,0
+scripts/04_convert.py --dataset mimic --condition drifted --model qwen7b --setup B4,2216.4,0
+scripts/04_convert.py --dataset mimic --condition known --model llama8b --setup B4,3141.9,0
+scripts/04_convert.py --dataset synthea --condition drifted --model qwen7b --split test --setup B3,1234.2,0
+scripts/04_convert.py --dataset synthea --condition drifted --model qwen7b --split test --setup B3R,584.3,0
+scripts/04_convert.py --dataset mimic --condition known --model llama8b --setup GUARD,1211.2,0
+scripts/04_convert.py --dataset synthea --condition known --model llama8b --split test --setup B3R,2121.3,0
+scripts/04b_judge.py --run mimic_known_GUARD_llama8b --model qwen7b,398.2,0
+scripts/04_convert.py --dataset mimic --condition known --model llama8b --split test --setup B5,378.8,0
+scripts/04_convert.py --dataset synthea --condition drifted --model llama8b --setup B4,3200.2,0
+scripts/04_convert.py --dataset mimic --condition known --model llama8b --split test --setup B2,3010.8,0
+scripts/04_convert.py --dataset synthea --condition drifted --model llama8b --setup GUARD,418.5,0
+scripts/04_convert.py --dataset mimic --condition known --model llama8b --split test --setup B3,543.7,0
+scripts/04b_judge.py --run synthea_drifted_GUARD_llama8b --model qwen7b,479.1,0
+scripts/04_convert.py --dataset synthea --condition drifted --model llama8b --split test --setup B5,191.9,0
+scripts/04_convert.py --dataset synthea --condition legacy --model qwen7b --setup B4,5469.0,0
+scripts/04_convert.py --dataset mimic --condition drifted --model qwen7b --setup GUARD,6595.8,0
+scripts/04_convert.py --dataset synthea --condition legacy --model qwen7b --setup GUARD,300.5,0
+scripts/04b_judge.py --run mimic_drifted_GUARD_qwen7b --model llama8b,436.9,0
+scripts/04_convert.py --dataset mimic --condition drifted --model qwen7b --split test --setup B5,268.2,0
+scripts/04b_judge.py --run synthea_legacy_GUARD_qwen7b --model llama8b,452.1,0
+scripts/04_convert.py --dataset synthea --condition legacy --model qwen7b --split test --setup B5,126.8,0
+scripts/04_convert.py --dataset mimic --condition drifted --model qwen7b --split test --setup B2,584.0,0
+scripts/04_convert.py --dataset synthea --condition legacy --model qwen7b --split test --setup B2,470.1,0
+scripts/04_convert.py --dataset mimic --condition known --model llama8b --split test --setup B3R,2402.6,0
+scripts/04_convert.py --dataset mimic --condition drifted --model qwen7b --split test --setup B3,494.5,0
+scripts/04_convert.py --dataset synthea --condition legacy --model qwen7b --split test --setup B3,539.6,0
+scripts/04_convert.py --dataset mimic --condition drifted --model qwen7b --split test --setup B3R,283.5,0
+scripts/04_convert.py --dataset synthea --condition drifted --model llama8b --split test --setup B2,2497.7,0
+scripts/04_convert.py --dataset synthea --condition legacy --model qwen7b --split test --setup B3R,380.1,0
+scripts/04_convert.py --dataset synthea --condition drifted --model llama8b --split test --setup B3,1567.8,0
+scripts/04_convert.py --dataset mimic --condition drifted --model llama8b --setup B4,2695.6,0
+scripts/04_convert.py --dataset mimic --condition legacy --model qwen7b --setup B4,3484.9,0
+scripts/04_convert.py --dataset synthea --condition drifted --model llama8b --split test --setup B3R,2199.3,0
+scripts/04_convert.py --dataset synthea --condition headerless --model qwen7b --setup B4,3644.1,0
+scripts/04_convert.py --dataset mimic --condition drifted --model llama8b --setup GUARD,3184.4,0
+scripts/05_score.py,1874.7,0

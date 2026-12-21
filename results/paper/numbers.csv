@@ -1,0 +1,65 @@
+section,number,value
+main study,"wrong maps before / after the search, of 1,200",458 / 137
+main study,plain maps wrong on MIMIC without column names,120 of 120
+main study,wrong maps on Synthea after the search,0
+main study,"MIMIC, renamed: wrong maps before, after, reduction","90, 34, 62%"
+main study,"MIMIC, vendor names: wrong maps before, after, reduction","97, 50, 48%"
+main study,"MIMIC, no names: wrong maps before, after, reduction","120, 51, 57%"
+main study,"Qwen2.5 32B, vendor names: wrong maps before / after",20 / 20
+main study,"layouts without names, wrong maps of 100: random start",32
+main study,"layouts without names, wrong maps of 100: Qwen2.5 7B start",17
+main study,"layouts without names, wrong maps of 100: Llama 3.1 8B start",22
+main study,"layouts without names, wrong maps of 100: Qwen2.5 32B start",12
+questions,maps still wrong: all / flagged by the checks / without a question on a wrong field,137 / 15 / 0
+questions,correct maps with a question / all correct maps,354 / 1063
+questions,questions / layouts with a question / most on one layout,1139 / 491 / 5
+questions,mimic layouts with a question / all,480 / 480
+questions,synthea layouts with a question / all,11 / 720
+questions,share of wrong answers at which answering is no better than not answering,12% to 13%
+starting maps,MAPS (LLM start) against COMA alone: largest p,0.0293
+starting maps,"MAPS (LLM start) against Magneto alone, with or without LLM: smallest p",0.1172
+starting maps,Magneto start against LLM start: clusters better,5 5 6
+starting maps,Magneto start against LLM start: smallest p,0.375
+starting maps,"Magneto start, wrong maps left: wrong records each / flagged / table","[32] of [630] / 5 / ['mimic lab, no names']"
+confirmation study,prior methods compared / with p below 0.05 / largest p,8 / 8 / 0.0026
+confirmation study,clusters in which a prior method is better than MAPS,9
+confirmation study,Magneto : maps fixed / broken by the search,96 / 0
+confirmation study,COMA : maps fixed / broken by the search,216 / 0
+confirmation study,Magneto + LLM Qwen2.5 7B: maps fixed / broken by the search,68 / 0
+confirmation study,Magneto + LLM Llama 3.1 8B: maps fixed / broken by the search,120 / 0
+confirmation study,Magneto + LLM Qwen2.5 32B: maps fixed / broken by the search,44 / 0
+confirmation study,MAP Qwen2.5 7B: maps fixed / broken by the search,121 / 0
+confirmation study,MAP Llama 3.1 8B: maps fixed / broken by the search,104 / 0
+confirmation study,MAP Qwen2.5 32B: maps fixed / broken by the search,44 / 0
+confirmation study,"MAPS, wrong maps left, by table and wrong field","{('mimic', 'medication', 'date'): 29}"
+confirmation study,"MAPS, wrong maps left: with a question on every wrong field / wrong after correct answers",29 / 0
+confirmation study,"MAPS, correct maps with a question / all correct maps",151 / 271
+external table,open models: wrong before / after / maps,120 / 50 / 120
+external table,"still wrong, only the test name",47
+external table,maps flagged / questions per map / wrong after correct answers,160 of 160 / 2.0 / 1
+smaller dictionary,training patients: wrong before / after / broken / without a question,458 / 138 / 0 / 0
+smaller dictionary,training patients: records correct after the search (%),99.0
+smaller dictionary,training sample: wrong before / after / broken / without a question,536 / 771 / 378 / 479
+smaller dictionary,training sample: records correct after the search (%),89.2
+record level,tests in the table,135
+record level,cases in which the Magneto start is worse,"['MAPS mimic legacy 0.990 against 0.999', 'MAPS mimic legacy 0.990 against 0.999']"
+record level,cases in which MAP is already 100% correct,10 of 18
+record level,"mimic_drifted_MAP_llama8b: records, valid, correct","1264, 1.000 [1.000, 1.000], 0.116 [0.085, 0.149]"
+record level,"mimic_drifted_MAPS_llama8b: records, valid, correct","1264, 1.000 [1.000, 1.000], 0.997 [0.994, 0.999]"
+record level,"mimic_headerless_MAP_qwen7b: records, valid, correct","1264, 0.968 [0.959, 0.976], 0.026 [0.019, 0.034]"
+record level,"mimic_headerless_MAP_llama8b: records, valid, correct","1264, 0.968 [0.959, 0.976], 0.026 [0.019, 0.034]"
+record level,"mimic_headerless_MAPS_qwen7b: records, valid, correct","1264, 0.968 [0.959, 0.976], 0.968 [0.959, 0.976]"
+record level,"mimic_headerless_MAPS_llama8b: records, valid, correct","1264, 0.968 [0.959, 0.976], 0.968 [0.959, 0.976]"
+kinds of errors,encounter lost,"{'mimic_drifted_MAP_llama8b medication omission encounter': 634, 'mimic_drifted_MAP_llama8b lab omission encounter': 484}"
+kinds of errors,encounter invented for laboratory results,"{'mimic_known_B4_llama8b lab hallucinated encounter': 99, 'mimic_known_B4_qwen7b lab hallucinated encounter': 94, 'mimic_known_B5_llama8b lab hallucinated encounter': 100, 'mimic_known_B5_qwen7b lab hallucinated encounter': 99}"
+kinds of errors,negation changed,{'synthea_drifted_B5_llama8b allergy negation negated': 41}
+kinds of errors,"unit invented, MAPS with Magneto start",{'mimic_legacy_MAPS-MAGNETO lab hallucinated unit': 12}
+severity,"records with a severe error (%), levels as set","{'MAPS': 0.04, 'HYBRID': 0.4, 'GUARD': 0.63, 'MAPR': 5.94, 'B5': 1.68, 'B4': 1.19, 'MAP': 6.27}"
+severity,"records with a severe error (%), author-set levels one step up","{'MAPS': 0.04, 'HYBRID': 2.27, 'GUARD': 7.05, 'MAPR': 11.06, 'B5': 10.04, 'B4': 7.48, 'MAP': 23.67}"
+severity,"records with a severe error (%), author-set levels one step down","{'MAPS': 0.0, 'HYBRID': 0.05, 'GUARD': 0.43, 'MAPR': 0.0, 'B5': 0.82, 'B4': 0.5, 'MAP': 0.0}"
+cost,"search and conversion of one table, LLM start: seconds, least to most",4 to 85
+cost,"B4, one test set: hours, least to most",0.4 to 2.2
+cost,search on a table with 19 columns: mean CPU seconds,2
+cost,search on a table with 39 columns: mean CPU seconds,4
+cost,search on a table with 79 columns: mean CPU seconds,14
+cost,search on a table with 159 columns: mean CPU seconds,53

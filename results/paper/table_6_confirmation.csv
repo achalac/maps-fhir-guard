@@ -1,0 +1,26 @@
+group,method,wrong maps,layouts,MAPS on the same layouts,clusters MAPS better,clusters MAPS worse,p (Holm),p McNemar (Holm)
+ours,"MAPS, Magneto start",29,300,,,,,
+prior work,Magneto,125,300,29.0,17.0,0.0,7.62939453125e-05,1.262177448353619e-28
+prior work,COMA,252,300,29.0,38.0,0.0,5.820766091346741e-11,1.1869459682199748e-66
+prior work,Magneto + LLM Qwen2.5 7B,122,300,29.0,17.0,0.0,7.62939453125e-05,8.077935669463161e-28
+prior work,Magneto + LLM Llama 3.1 8B,144,300,29.0,20.0,1.0,7.62939453125e-05,1.0595110127577272e-29
+prior work,Magneto + LLM Qwen2.5 32B,107,300,29.0,15.0,1.0,0.00103759765625,5.379426295835979e-19
+prior work,MAP Qwen2.5 7B,151,300,29.0,30.0,1.0,2.086162567138672e-07,8.274373207984017e-31
+prior work,MAP Llama 3.1 8B,132,300,29.0,29.0,3.0,1.5336088836193085e-05,1.910193163204225e-24
+prior work,MAP Qwen2.5 32B,62,300,29.0,17.0,3.0,0.0025768280029296,1.3127443164284712e-05
+other LLM arms,MAP + look again Qwen2.5 7B,152,300,29.0,30.0,1.0,1.788139343261719e-07,3.683540970229664e-31
+other LLM arms,MAP + look again Llama 3.1 8B,121,300,29.0,27.0,3.0,3.3721327781677246e-05,2.5817918300285258e-21
+other LLM arms,MAP + look again Qwen2.5 32B,63,300,29.0,14.0,3.0,0.02545166015625,1.075663622029932e-05
+other LLM arms,MAPR Qwen2.5 7B,139,300,29.0,25.0,1.0,4.023313522338867e-06,1.4977166869137588e-27
+other LLM arms,MAPR Llama 3.1 8B,85,300,29.0,19.0,3.0,0.0025663375854492,6.82522804549765e-12
+other LLM arms,MAPR Qwen2.5 32B,39,300,29.0,11.0,4.0,0.1184692382812499,0.1641494017831064
+other starting maps,MAP + search Qwen2.5 7B,30,300,29.0,7.0,5.0,1.0,1.0
+other starting maps,MAP + search Llama 3.1 8B,28,300,29.0,8.0,5.0,1.0,1.0
+other starting maps,MAP + search Qwen2.5 32B,18,300,29.0,4.0,5.0,1.0,0.469100823829649
+other starting maps,COMA + search,36,300,29.0,4.0,3.0,1.0,0.9720258002635092
+other starting maps,Magneto + LLM + search Qwen2.5 7B,54,300,29.0,6.0,1.0,0.75,0.0002475455403327
+other starting maps,Magneto + LLM + search Llama 3.1 8B,24,300,29.0,0.0,1.0,1.0,0.3125
+other starting maps,Magneto + LLM + search Qwen2.5 32B,63,300,29.0,8.0,1.0,0.2734375,9.836137451202376e-07
+other starting maps,search only,75,300,29.0,15.0,3.0,0.060302734375,3.042375240625006e-10
+closed model (100 layouts),MAP Claude Opus 5.5,3,100,10.0,2.0,5.0,0.453125,0.09228515625
+closed model (100 layouts),MAP + search Claude Opus 5.5,0,100,10.0,0.0,5.0,0.125,0.00390625

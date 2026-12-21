@@ -1,0 +1,7 @@
+dataset,condition,ours,baseline,n,ours_correct,baseline_correct,p,p_holm
+mimic,known,mimic_known_GUARD_pilot,mimic_known_B2_pilot,6,0.6666666666666666,0.0,0.125,0.625
+mimic,known,mimic_known_GUARD_pilot,mimic_known_B4_pilot,6,0.6666666666666666,0.6666666666666666,1.0,1.0
+mimic,known,mimic_known_GUARD_pilot,mimic_known_INJECT,6,0.6666666666666666,1.0,0.5,1.0
+synthea,known,synthea_known_GUARD_pilot,synthea_known_B2_pilot,6,0.8333333333333334,0.0,0.0625,0.375
+synthea,known,synthea_known_GUARD_pilot,synthea_known_B4_pilot,6,0.8333333333333334,0.8333333333333334,1.0,1.0
+synthea,known,synthea_known_GUARD_pilot,synthea_known_INJECT,6,0.8333333333333334,0.8333333333333334,1.0,1.0

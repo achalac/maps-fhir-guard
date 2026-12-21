@@ -1,0 +1,7 @@
+group,layouts,asked,asked_right_map,asked_wrong_map,questions,wrong_unanswered,wrong_answered_0%_mistakes,wrong_answered_5%_mistakes,wrong_answered_10%_mistakes,wrong_answered_20%_mistakes
+llama8b,400,171,125,46,351,46,5.0,21.2,36.3,63.6
+qwen32b,400,160,117,43,394,43,1.0,19.7,36.8,66.8
+qwen7b,400,160,112,48,394,48,1.0,19.7,36.9,66.8
+mimic,480,480,343,137,1128,137,7.0,60.0,108.9,195.0
+synthea,720,11,11,0,11,0,0.0,0.5,1.1,2.2
+all,1200,491,354,137,1139,137,7.0,60.6,110.0,197.2

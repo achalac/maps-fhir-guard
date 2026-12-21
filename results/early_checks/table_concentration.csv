@@ -1,0 +1,7 @@
+run,severe_errors,share_in_top_10pct_patients,error_rate_fewer_medications,error_rate_more_medications
+mimic_known_B4_pilot,0,,0.3333333333333333,0.3333333333333333
+mimic_known_GUARD_pilot,0,,0.3333333333333333,0.3333333333333333
+mimic_known_INJECT,149,0.2550335570469799,0.16327868852459015,0.13559322033898305
+synthea_known_B4_pilot,1,1.0,0.3333333333333333,0.0
+synthea_known_GUARD_pilot,1,1.0,0.3333333333333333,0.0
+synthea_known_INJECT,229,1.0,0.13687150837988826,0.1311098332374928
