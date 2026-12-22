@@ -1,0 +1,12 @@
+study,start,model,layouts,wrong records before,wrong records after,layouts with more wrong records after,most records added in one layout
+confirmation,MAP,claude,100,1852,0,0,0
+confirmation,MAP,llama8b,300,72018,17396,0,0
+confirmation,MAP,qwen32b,300,35533,10760,0,0
+confirmation,MAP,qwen7b,300,87611,18031,0,0
+main study,MAP,llama8b,400,96971,27180,0,0
+main study,MAP,qwen32b,400,61510,26681,0,0
+main study,MAP,qwen7b,400,104397,28212,0,0
+confirmation,Magneto,none,300,73375,17690,0,0
+main study,Magneto,none,400,87482,160,0,0
+confirmation,COMA,none,300,134262,22010,0,0
+main study,COMA,none,400,156400,28065,0,0

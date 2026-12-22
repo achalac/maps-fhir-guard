@@ -1,9 +1,9 @@
-# MAPS: detecting and repairing silent column-mapping failures in FHIR conversion
+# MAPS: detecting and repairing silent column-mapping failures in clinical table-to-FHIR conversion
 
 This repository holds the code, data and results of the paper
 
 > A. C. Aponso, R. De Silva and W. Karunathilake, "Valid Is Not Safe: Detecting and Repairing Silent Column-Mapping
-> Failures in LLM-Based FHIR Conversion," submitted to *IEEE Access*.
+> Failures in Clinical Table-to-FHIR Conversion," submitted to *IEEE Access*.
 
 A converted record can pass the official HL7 FHIR validator and still say something different from its source. We call
 this a *silent error*. In table-to-FHIR conversion, the most damaging silent errors come from one wrong column map, which
@@ -33,8 +33,13 @@ MAPS was significantly better than all eight prior methods (two-sided exact sign
 the map of the closed model Claude Opus 5.5 on 100 layouts (3 against 10, *p* = 0.45). Every arm and the ablations are in
 `results/paper/table_6_confirmation.csv` and `table_7_ablation.csv`.
 
+All 29 remaining wrong maps are MIMIC medication tables (29 of 60 such layouts) in which the stop time of an order was read
+as its start time; the checks cannot tell these two columns apart, so MAPS asks a question about them. It asks a question on
+every MIMIC layout, right or wrong. MAPS needs the complete code list of the site: with 1% of the codes removed from the
+dictionary, the search broke correct maps (`results/secondary/dictionary_magneto.csv`).
+
 Main study (1,200 layouts, three open LLMs): our search reduced wrong maps from 458 to 137 when started from the LLM maps,
-and from 141 to 5 when started from Magneto. In nine record-level tables, MAPS with the Magneto start converted 99.9% of
+and from 141 to 5 when started from Magneto. In the nine record-level tables of the main study, MAPS with the Magneto start converted 99.9% of
 records correctly, against 58.1% for Magneto alone. `RESULTS.xlsx` gives every table of the paper in one file.
 
 ## Repository structure
@@ -77,9 +82,9 @@ records correctly, against 58.1% for Magneto alone. `RESULTS.xlsx` gives every t
 
 ## Reproducing the results
 
-`run_study.py` runs all 241 steps of the paper in order: rule-based conversion, every LLM method, the published matchers
+`run_study.py` runs all 248 steps of the paper in order: rule-based conversion, every LLM method, the published matchers
 (Magneto, COMA, Magneto with an LLM rerank), the OMOP table, the confirmation study with its ablations, the analysis and
-the paper tables. Nothing is trained. Each finished step is written to `results/done.csv` and skipped on the next run, and
+the secondary analyses and the paper tables. Nothing is trained. Each finished step is written to `results/done.csv` and skipped on the next run, and
 an interrupted step continues from its last saved record, so a run can be stopped and continued at any time.
 
 ```
@@ -94,12 +99,12 @@ python scripts/08_paper.py        # results/paper/: every table, figure and numb
 python scripts/07_report.py       # the main result tables in results/ (about 4 minutes)
 ```
 
-**Level 2: the whole analysis from the saved model outputs (about 4.5 hours on a CPU, Java 17).**
+**Level 2: the whole analysis from the saved model outputs (about 6 hours on a CPU, Java 17).**
 Search, conversion, HL7 validation, scoring, risk control, statistical tests, tables and figures, in a new folder:
 ```
 python run_study.py --pack --model-outputs     # run_package/dataset/project.dat, without any analysis result
 mkdir ../again && tar -xf run_package/dataset/project.dat -C ../again && cd ../again
-python run_study.py                            # the 62 analysis steps
+python run_study.py                            # the 69 analysis steps
 python ../maps-fhir-guard/scripts/09_compare.py ../maps-fhir-guard/results results   # compare every table
 ```
 On Kaggle or Colab, upload `project.dat` and run `run_study.ipynb` in a session without a GPU.
@@ -108,12 +113,14 @@ On Kaggle or Colab, upload `project.dat` and run `run_study.ipynb` in a session 
 ```
 python run_study.py --pack --fresh             # project.dat with the data but without results
 ```
-Then run it on Kaggle, Colab or your own computer as described below, and compare with `scripts/09_compare.py`. Only
+Then run it on Kaggle, Colab or your own computer as described below (always in a new folder, because `run_study.py`
+skips every step that `results/done.csv` already lists), and compare with `scripts/09_compare.py`. Only
 the saved maps of the closed model are kept, because it needs a paid account. Temperature is 0, seeds are fixed and all
 package versions are pinned, but GPUs can round differently when many requests run at once, so a few LLM answers may
 differ.
 
-**Level 4: the datasets from the original sources (about 1 hour, Java 17).** In a copy without `data/`:
+**Level 4: the datasets from the original sources (1 to 2 hours, Java 17).** In the new folder of level 3, after deleting
+`data/processed/` (keep `data/synthea_order.json.gz`), before running `run_study.py`:
 ```
 python scripts/01_download.py                  # MIMIC-IV demo (CSV, FHIR, OMOP), LOINC map, Synthea, HL7 validator
 python scripts/02_preprocess.py                # runs Synthea and pairs every source row with its reference FHIR
@@ -129,10 +136,10 @@ The Kaggle row is measured (the time of every step is in `results/done.csv`); th
 
 | Hardware | Model runs | Qwen2.5 32B | Sessions | Analysis (CPU) |
 |---|---|---|---|---|
-| Kaggle, GPU T4 x2 (recommended) | about 38 h | yes | at least 4 of up to 10.5 h; the free quota of 30 GPU-hours a week spreads it over 2 weeks | 5–7 h |
-| Colab, 1 x T4 | about 54–56 h | no: set `WITHOUT_32B = True` | many; Colab Pro or pay-as-you-go is more practical than the free tier | 5–7 h |
-| Local, one GPU with 16 GB (e.g. RTX 4080), Linux or WSL2 | about 25–35 h (estimate) | no: use `--without-32b` | one run | 4–7 h |
-| Local, 30 GB of GPU memory or more | less than on Kaggle | yes | one run | 4–7 h |
+| Kaggle, GPU T4 x2 (recommended) | about 38 h | yes | at least 4 of up to 10.5 h; the free quota of 30 GPU-hours a week spreads it over 2 weeks | 6–8 h |
+| Colab, 1 x T4 | about 54–56 h | no: set `WITHOUT_32B = True` | many; Colab Pro or pay-as-you-go is more practical than the free tier | 6–8 h |
+| Local, one GPU with 16 GB (e.g. RTX 4080), Linux or WSL2 | about 25–35 h (estimate) | no: use `--without-32b` | one run | 5–8 h |
+| Local, 30 GB of GPU memory or more | less than on Kaggle | yes | one run | 5–8 h |
 
 Kaggle offers only T4 x2 or a P100, and vLLM does not run on the P100. Qwen2.5 32B needs 30 GB of GPU memory; without it,
 its rows can still be checked from the saved outputs at level 2.
@@ -153,7 +160,7 @@ With the Kaggle command line, set `KAGGLE_USERNAME` before `--pack`; `run_packag
 
 ### Colab (1 x T4)
 
-1. Put `project.dat` in `My Drive/fhir-guard/`.
+1. Make `project.dat` with `python run_study.py --pack --fresh` and put it in `My Drive/fhir-guard/`.
 2. Upload `run_study.ipynb` to Colab and set `WITHOUT_32B = True` in its first code cell.
 3. Runtime → T4 GPU → Run all, and allow Drive access. Results are saved to `My Drive/fhir-guard/results.tar.gz`
    every 10 minutes; after a disconnect, run all again and it continues.
@@ -161,12 +168,16 @@ With the Kaggle command line, set `KAGGLE_USERNAME` before `--pack`; `run_packag
 
 ### Your own computer
 
+Everything, from scratch, on Linux or WSL2 with an NVIDIA GPU (Java 17 and Python 3.12):
 ```
 pip install -r requirements.txt
-python run_study.py                  # with 30 GB of GPU memory or more
-python run_study.py --without-32b    # with one GPU of 12 to 29 GB
+python run_study.py --pack --fresh                                   # data and code, no results
+mkdir ../fresh && tar -xf run_package/dataset/project.dat -C ../fresh && cd ../fresh
+python run_study.py                  # with 30 GB of GPU memory or more: every result of the paper
+python run_study.py --without-32b    # with one GPU of 12 to 29 GB: all but the Qwen2.5 32B rows
+python ../maps-fhir-guard/scripts/09_compare.py ../maps-fhir-guard/results results   # compare with the saved results
 ```
-The script checks the GPU and runs only what it can serve. Any OpenAI-compatible server set in `config.yaml` can also be used.
+The run can be stopped and started again with the same command. The script checks the GPU and runs only what it can serve. Any OpenAI-compatible server set in `config.yaml` can also be used.
 
 ## Where each result of the paper is
 
@@ -178,13 +189,16 @@ The script checks the GPU and runs only what it can serve. Any OpenAI-compatible
 | Table V (starting maps) | `table_5_starting_maps.csv`, `tests_starting_maps.csv` | `table_matchers.csv` | `04d_matchers.py` |
 | Table VI, Fig. 3 (confirmation) | `table_6_confirmation.csv`, `figure_3_confirmation` | `confirm/table_confirm.csv`, `confirm/table_confirm_tests.csv` | `04i_confirm.py` |
 | Table VII (ablation) | `table_7_ablation.csv` | as Table VI | `04i_confirm.py` |
-| Table VIII (closed model, OMOP) | `table_8_external.csv` | `table_external.csv` | `04g_external_table.py` |
-| Table IX (questions) | `table_9_questions.csv` | `table_questions.csv` | `04h_question_load.py` |
-| Table X, Fig. 4 (records) | `table_10_records.csv`, `figure_4_records` | `table_records_magneto.csv`, `table_records_magneto_tests.csv` | `05_score.py`, `04i_confirm.py` |
-| Table XII (GUARD) | `table_12_guard.csv` | `guard/*_control.csv` | `06_guard.py` |
+| Table VIII (other limits for a wrong map) | `table_8_cutoffs.csv` | `secondary/cutoffs.csv` | `04j_secondary.py --tables` |
+| Table IX (closed model, OMOP) | `table_9_external.csv` | `table_external.csv`, `secondary/omop_magneto.csv` | `04g_external_table.py`, `04j_secondary.py --omop` |
+| Table X (Magneto start, smaller dictionary) | `table_10_dictionary_magneto.csv` | `secondary/dictionary_magneto.csv` | `04j_secondary.py --dictionary` |
+| Table XI (questions) | `table_11_questions.csv`, `table_11_questions_magneto.csv` | `table_questions.csv`, `secondary/questions_magneto.csv` | `04h_question_load.py`, `04j_secondary.py --questions` |
+| Table XII, Fig. 4 (records) | `table_12_records.csv`, `figure_4_records` | `table_records_magneto.csv`, `table_records_magneto_tests.csv` | `05_score.py`, `04i_confirm.py` |
+| Table XIV (GUARD) | `table_14_guard.csv` | `guard/*_control.csv` | `06_guard.py` |
+| Section VI-E (site lists alone, table types) | `numbers.csv` | `secondary/overlap_tests.csv`, `secondary/by_type.csv`, `secondary/records_after_search.csv` | `04j_secondary.py` |
 | Numbers in the text | `numbers.csv` | the files above, `table_errors.csv`, `table_gap.csv`, `table_methods.csv`, `table_dictionary*.csv`, `table_search_time.csv` | `04f_dictionary.py`, `07_report.py` and the scripts above |
 
-Tables I to III and XI and Fig. 1 describe the methods and hold no results. Pilot runs (`results/pilot*`,
+Tables I to III and XIII and Fig. 1 describe the methods and hold no results. Pilot runs (`results/pilot*`,
 `results/early_checks`) were used only for development choices; no number in the paper comes from them.
 
 ### Reading the result files
@@ -217,7 +231,11 @@ pip install opentimestamps-client && ots verify docs/confirmation_lock.txt.ots
 ```
 `sha256sum` reports five files that changed after the confirmation study had been scored: `scripts/04d_matchers.py`
 (change 14 below), `run_study.py`, `scripts/04e_wrong_map_validity.py`, `scripts/04f_dictionary.py` (change 16) and
-`scripts/02_preprocess.py` (change 17). None of these changes alters a result.
+`scripts/02_preprocess.py` (change 17). None of these changes alters a result. The versions that were time-stamped are
+kept in `docs/locked_originals/`; this check passes for all five:
+```
+cd docs/locked_originals && sha256sum -c --ignore-missing ../confirmation_lock.txt
+```
 
 ## Changes during the study
 
@@ -238,7 +256,7 @@ sample was produced with the study models. Every later change is listed here and
    400 locked layouts; every result is reported, and our search is also started from their maps.
 7. **20 Dec, two secondary analyses for the paper:** how many records made by a wrong map pass the HL7 validator
    (`04e_wrong_map_validity.py`), and a paired test of silent errors in B5 against B4.
-8. **20 Dec, secondary analyses after a review of the draft:** smaller code dictionaries (`04f_dictionary.py`); the OMOP
+8. **20 Dec, secondary analyses added later:** smaller code dictionaries (`04f_dictionary.py`); the OMOP
    MEASUREMENT table of the MIMIC-IV demo and the closed model Claude Opus 5.5 (`04g_external_table.py`; its temperature
    cannot be set through the command line); question load and search time (`04h_question_load.py`).
 9. **20 Dec, main test.** Layouts of one table type and naming style are correlated, so the exact sign test on clusters
@@ -260,6 +278,12 @@ sample was produced with the study models. Every later change is listed here and
     script, these steps gave the same tables.
 17. **21 Dec, `02_preprocess.py` keeps the study order of the Synthea patients** (`data/synthea_order.json.gz`). Synthea
     creates the same patients on every run but writes them in a different order, which changed the sample drawn from a rebuild.
+18. **22 Dec, further secondary analyses** in the new script `scripts/04j_secondary.py`, with results in `results/secondary/`:
+    wrong maps by dataset and table type, other limits for a wrong map (0%, 1%, 5%, 10%), records made worse by the search,
+    a baseline that reads the patient, encounter and code columns by overlap with the site lists, the question load, a
+    smaller code dictionary (100% down to 80% of the codes) and the OMOP table, all with the Magneto start. MAPS, the other
+    scripts and every earlier result are unchanged; `run_study.py` runs the new steps after `04h`, and `08_paper.py` makes
+    the new tables (paper tables renumbered: VIII to XIV).
 
 ### Reproducibility checks done before release
 
@@ -295,9 +319,10 @@ sample was produced with the study models. Every later change is listed here and
 | A session stopped at its time limit | `--continue-from results.tar.gz`, `--pack`, upload and run again; finished steps are skipped |
 | A step failed | Its error is printed under its name; run the same command again |
 
-## Data licences
+## Licences
 
-The MIMIC-IV Clinical Database Demo, MIMIC-IV Demo on FHIR and the MIMIC-IV demo in the OMOP Common Data Model are
+The code is released under the MIT License (`LICENSE`). The data keep the licences of their
+sources: the MIMIC-IV Clinical Database Demo, MIMIC-IV Demo on FHIR and the MIMIC-IV demo in the OMOP Common Data Model are
 openly available from PhysioNet under the Open Database License; please cite them as listed in the paper and do not
 attempt re-identification. Synthea data are synthetic.
 

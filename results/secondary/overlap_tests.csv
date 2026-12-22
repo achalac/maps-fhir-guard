@@ -1,0 +1,3 @@
+study,layouts,wrong_MAPS,wrong_list_overlap,only_MAPS_right,only_overlap_right,p_mcnemar,clusters_better,clusters_worse,p_sign
+main study,400,5,120,115,0,4.81482486096809e-35,6,0,0.03125
+confirmation,300,29,114,85,0,5.169878828456423e-26,15,0,6.103515625e-05

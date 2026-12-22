@@ -311,6 +311,14 @@ class Study:
             self.step("scripts/" + step[0], step[1], sample="confirm")
         self.step("scripts/04h_question_load.py")
         self.step("scripts/04h_question_load.py", "--time")
+        extra = "scripts/04j_secondary.py"                                   # secondary analyses added later
+        self.step(extra, "--tables")
+        self.step(extra, "--overlap")
+        self.step(extra, "--overlap", sample="confirm")
+        self.step(extra, "--overlap-tests")
+        self.step(extra, "--questions")
+        self.step(extra, "--dictionary")
+        self.step(extra, "--omop", python=self.matcher_python)
         self.step("scripts/04e_wrong_map_validity.py")
         for dataset in CONDITIONS:
             for model, other in (MODELS, MODELS[::-1]):
@@ -531,8 +539,8 @@ def pack(fresh=False, model_outputs=False):
         for name in DATA:
             t.add(ROOT / "data/processed" / name, arcname=f"data/processed/{name}")
         closed = ["results/external/closed.jsonl", "results/external/omop_claude.jsonl", "results/confirm/external"]   # maps of the closed model, never asked again here
-        everything = ["results/done.csv", "results/runs", "results/judge", "results/layouts", "results/matchers", "results/pilot/matchers", "results/external", "results/confirm"]
-        for name in closed if fresh else everything[1:] if model_outputs else everything:
+        everything = ["results/done.csv", "results/runs", "results/judge", "results/layouts", "results/matchers", "results/pilot/matchers", "results/external", "results/confirm", "results/secondary"]
+        for name in closed if fresh else everything[1:-1] if model_outputs else everything:
             if (ROOT / name).exists():
                 t.add(ROOT / name, arcname=name, filter=lambda i: None if model_outputs and ANALYSIS_FILE.search(i.name) else i)
         if model_outputs:                              # the same list of finished steps, without the analysis

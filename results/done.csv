@@ -239,3 +239,10 @@ scripts/06_guard.py --run mimic_known_GUARD_llama8b --second-model llama8b qwen7
 scripts/06_guard.py --run mimic_known_GUARD_llama8b --test-run mimic_drifted_GUARD_llama8b --second-model llama8b qwen7b,7.0,0,local,no GPU
 scripts/07_report.py,97.1,0,local,no GPU
 scripts/08_paper.py,5.7,0,local,no GPU
+scripts/04j_secondary.py --tables,60,0,local,no GPU
+scripts/04j_secondary.py --overlap,600,0,local,no GPU
+confirm: scripts/04j_secondary.py --overlap,500,0,local,no GPU
+scripts/04j_secondary.py --overlap-tests,5,0,local,no GPU
+scripts/04j_secondary.py --questions,900,0,local,no GPU
+scripts/04j_secondary.py --dictionary,2000,0,local,no GPU
+scripts/04j_secondary.py --omop,882,0,local,no GPU

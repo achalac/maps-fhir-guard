@@ -1,0 +1,23 @@
+study,setup,model,layouts,"wrong maps, more than 0% of records","wrong maps, more than 1% of records","wrong maps, more than 5% of records","wrong maps, more than 10% of records"
+confirmation,COMA,none,300,252,252,252,246
+confirmation,COMA + search,none,300,36,36,36,36
+confirmation,MAP,claude,100,3,3,3,3
+confirmation,MAP,llama8b,300,136,132,132,128
+confirmation,MAP,qwen32b,300,66,62,62,59
+confirmation,MAP,qwen7b,300,157,151,151,147
+confirmation,MAP + search,claude,100,0,0,0,0
+confirmation,MAP + search,llama8b,300,69,29,28,28
+confirmation,MAP + search,qwen32b,300,27,19,18,18
+confirmation,MAP + search,qwen7b,300,59,30,30,30
+confirmation,Magneto,none,300,125,125,125,119
+confirmation,Magneto + search,none,300,29,29,29,29
+main study,COMA,none,400,280,280,280,280
+main study,COMA + search,none,400,45,45,45,45
+main study,MAP,llama8b,400,174,174,174,173
+main study,MAP,qwen32b,400,105,105,105,105
+main study,MAP,qwen7b,400,179,179,179,179
+main study,MAP + search,llama8b,400,75,46,46,44
+main study,MAP + search,qwen32b,400,50,43,43,43
+main study,MAP + search,qwen7b,400,60,49,48,45
+main study,Magneto,none,400,141,141,141,140
+main study,Magneto + search,none,400,5,5,5,0

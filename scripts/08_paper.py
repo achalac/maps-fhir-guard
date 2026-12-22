@@ -97,7 +97,7 @@ def main_study():
         g = search[search.dataset == d]
         note(s, f"{d} layouts with a question / all", f"{(g.questions > 0).sum()} / {len(g)}")
     q = read("table_questions.csv").set_index("group").loc["all"]
-    table("table_9_questions", [{"questions": "no search, no questions (MAP)", "wrong maps": int(maps.bad_map.sum())},
+    table("table_11_questions", [{"questions": "no search, no questions (MAP)", "wrong maps": int(maps.bad_map.sum())},
                                 {"questions": "unanswered", "wrong maps": q.wrong_unanswered},
                                 *[{"questions": f"{e} of answers wrong, worst case", "wrong maps": q[f"wrong_answered_{e}_mistakes"]} for e in ("0%", "5%", "10%", "20%")]])
     per_map = lambda e: sum(1 - (not b) * (1 - e) ** n for b, n in zip(search.bad_after_answers, search.questions))
@@ -174,7 +174,7 @@ def external():
             g = t[(t.source == "OMOP") & (t.model == m) & (t["style"] == style)]
             row[f"OMOP table, {style} (of 20)"] = f"{g.bad_before.sum()} -> {g.bad_after.sum()}" if len(g) else ""
         rows.append(row)
-    table("table_8_external", rows)
+    table("table_9_external", rows)
     o, s = t[t.source == "OMOP"], "external table"
     opened = o[o.model != "claude"]
     note(s, "open models: wrong before / after / maps", f"{opened.bad_before.sum()} / {opened.bad_after.sum()} / {len(opened)}")
@@ -186,11 +186,36 @@ def external():
         note("smaller dictionary", f"{name}: records correct after the search (%)", round(r[r.dictionary == name].correct_after.mean(), 1))
 
 
+def secondary():
+    """Secondary analyses added later (scripts/04j_secondary.py): Tables VIII, X and the Magneto columns of Table XI."""
+    c = read("secondary/cutoffs.csv").fillna({"model": "none"})
+    limits = [k for k in c.columns if k.startswith("wrong maps")]
+    rows = []
+    for study, setup, name in (("main study", "MAP", "MAP, three models"), ("main study", "MAP + search", "MAPS, LLM start, three models"),
+                               ("main study", "Magneto", "Magneto"), ("main study", "Magneto + search", "MAPS, Magneto start"),
+                               ("confirmation", "COMA", "COMA"), ("confirmation", "Magneto", "Magneto"), ("confirmation", "Magneto + search", "MAPS, Magneto start")):
+        g = c[(c.study == study) & (c.setup == setup)]
+        rows.append({"study": study, "method": name, **{k.replace("wrong maps, more than ", "> ").replace(" of records", ""): int(g[k].sum()) for k in limits}})
+    table("table_8_cutoffs", rows)
+    d = read("secondary/dictionary_magneto.csv")
+    d["order"] = d.dictionary.str.extract(r"(\d+)").astype(int)
+    table("table_10_dictionary_magneto", d.sort_values("order", ascending=False).drop(columns="order").to_dict("records"))
+    q = read("secondary/questions_magneto.csv")
+    table("table_11_questions_magneto", q[q.group == "all"].to_dict("records"))
+    o, s = read("secondary/overlap_tests.csv"), "list-overlap baseline"
+    for r in o.itertuples():
+        note(s, f"{r.study}: wrong maps MAPS / baseline / clusters better / worse / p sign", f"{r.wrong_MAPS} / {r.wrong_list_overlap} / {r.clusters_better} / {r.clusters_worse} / {r.p_sign:.2g}")
+    r = read("secondary/records_after_search.csv")
+    note("record level", "layouts with more wrong records after the search", int(r["layouts with more wrong records after"].sum()))
+    m = read("secondary/omop_magneto.csv")
+    note("external table", "Magneto start: wrong before / after / flagged / wrong after correct answers", f"{m.bad_before.sum()} / {m.bad_after.sum()} / {m.flagged.sum()} / {m.bad_after_answers.sum()}")
+
+
 def records():
     t, tests = pd.read_csv(RESULTS / "table_records_magneto.csv"), read("table_records_magneto_tests.csv")
     sure, names = tests.p_holm < 0.05, {"MAPS-MAGNETO": "MAPS, Magneto start", "MAPS": "MAPS, LLM start", "MAGNETO": "Magneto"}
     count = tests.assign(better=sure & (tests.difference > 0), unclear=~sure, worse=sure & (tests.difference < 0)).groupby("compared_with")[["better", "unclear", "worse"]].sum()
-    table("table_10_records", [{"method": names.get(r.setup, r.setup), "cases": r.cases, "valid %": round(100 * r.valid, 1), "correct %": round(100 * r.correct, 1),
+    table("table_12_records", [{"method": names.get(r.setup, r.setup), "cases": r.cases, "valid %": round(100 * r.valid, 1), "correct %": round(100 * r.correct, 1),
                                 "silent errors per 1,000": round(1000 * r.silent_error, 1), "severe %": round(100 * r.severe, 2),
                                 "MAPS (Magneto start) better / unclear / worse": " / ".join(map(str, count.loc[r.setup])) if r.setup in count.index else ""} for r in t.itertuples()])
     s, gap, errors = "record level", read("table_gap.csv").set_index("run"), read("table_errors.csv")
@@ -221,7 +246,7 @@ def guard():
                 for r in t[(t.variant == "all layers") & t.target.isin([0.01, 0.02, 0.05])].itertuples():
                     row[f"target {r.target:.0%}: review / loss"] = f"{r.review_share:.1%} / " + (f"{r.accepted_loss:.2%}" if r.accepted else "-")
                 rows.append(row)
-    table("table_12_guard", rows)
+    table("table_14_guard", rows)
 
 
 def cost():
@@ -306,10 +331,10 @@ def figure_3():
         ax.plot([b, a], [y, y], color="#cfcfcf", lw=1.4, zorder=1)
         ax.scatter([a], [y], s=26, color=GREY, edgecolor="#666666", lw=0.5, zorder=3, label="Alone" if y == 0 else None)
         ax.scatter([b], [y], s=26, marker="D", color=DARK, zorder=3, label="With our checks and search (MAPS)" if y == 0 else None)
-        ax.text(a + 6, y, a, va="center", fontsize=6.3, color=INK)
-        ax.text(b - 6, y, b, va="center", ha="right", fontsize=6.3, color=INK)
+        ax.annotate(str(a), (a, y), xytext=(6, 0), textcoords="offset points", va="center", fontsize=6.3, color=INK)
+        ax.annotate(str(b), (b, y), xytext=(-6, 0), textcoords="offset points", va="center", ha="right", fontsize=6.3, color=INK)
     ax.set_yticks(range(len(rows)), [r[0] for r in rows])
-    ax.set(xlabel="Wrong maps of 300 layouts (confirmation study)", xlim=(-18, max(r[1] for r in rows) + 28))
+    ax.set(xlabel="Wrong maps of 300 layouts (confirmation study)", xlim=(-30, max(r[1] for r in rows) + 35))
     clean(ax, "x")
     ax.spines["left"].set_visible(False)
     fig.legend(loc="lower center", bbox_to_anchor=(0.5, 0.97), ncol=2, frameon=False, fontsize=6.5, handletextpad=0.3)
@@ -344,7 +369,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     if (RESULTS / "table_layouts.csv").exists():
         LLMS[:] = [m for m in LLMS if m in set(read("table_layouts.csv").model)]       # a run without the 32B model
-    for part in (main_study, matchers, confirmation, external, records, guard, cost, figure_1, figure_2, figure_3, figure_4):
+    for part in (main_study, matchers, confirmation, external, secondary, records, guard, cost, figure_1, figure_2, figure_3, figure_4):
         try:
             part()
         except FileNotFoundError as e:                  # a run that is not complete yet

@@ -1,0 +1,8 @@
+study,method,> 0%,> 1%,> 5%,> 10%
+main study,"MAP, three models",458,458,458,457
+main study,"MAPS, LLM start, three models",185,138,137,132
+main study,Magneto,141,141,141,140
+main study,"MAPS, Magneto start",5,5,5,0
+confirmation,COMA,252,252,252,246
+confirmation,Magneto,125,125,125,119
+confirmation,"MAPS, Magneto start",29,29,29,29

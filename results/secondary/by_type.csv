@@ -1,0 +1,111 @@
+study,setup,model,dataset,type,layouts,wrong_maps
+confirmation,COMA,none,mimic,lab,60,60
+confirmation,COMA,none,mimic,medication,60,60
+confirmation,COMA,none,synthea,allergy,60,42
+confirmation,COMA,none,synthea,lab,60,48
+confirmation,COMA,none,synthea,medication,60,42
+confirmation,COMA + search,none,mimic,lab,60,6
+confirmation,COMA + search,none,mimic,medication,60,30
+confirmation,COMA + search,none,synthea,allergy,60,0
+confirmation,COMA + search,none,synthea,lab,60,0
+confirmation,COMA + search,none,synthea,medication,60,0
+confirmation,MAP,claude,mimic,lab,20,0
+confirmation,MAP,claude,mimic,medication,20,0
+confirmation,MAP,claude,synthea,allergy,20,0
+confirmation,MAP,claude,synthea,lab,20,2
+confirmation,MAP,claude,synthea,medication,20,1
+confirmation,MAP,llama8b,mimic,lab,60,49
+confirmation,MAP,llama8b,mimic,medication,60,49
+confirmation,MAP,llama8b,synthea,allergy,60,13
+confirmation,MAP,llama8b,synthea,lab,60,6
+confirmation,MAP,llama8b,synthea,medication,60,15
+confirmation,MAP,qwen32b,mimic,lab,60,18
+confirmation,MAP,qwen32b,mimic,medication,60,28
+confirmation,MAP,qwen32b,synthea,allergy,60,2
+confirmation,MAP,qwen32b,synthea,lab,60,5
+confirmation,MAP,qwen32b,synthea,medication,60,9
+confirmation,MAP,qwen7b,mimic,lab,60,54
+confirmation,MAP,qwen7b,mimic,medication,60,49
+confirmation,MAP,qwen7b,synthea,allergy,60,4
+confirmation,MAP,qwen7b,synthea,lab,60,23
+confirmation,MAP,qwen7b,synthea,medication,60,21
+confirmation,MAP + search,claude,mimic,lab,20,0
+confirmation,MAP + search,claude,mimic,medication,20,0
+confirmation,MAP + search,claude,synthea,allergy,20,0
+confirmation,MAP + search,claude,synthea,lab,20,0
+confirmation,MAP + search,claude,synthea,medication,20,0
+confirmation,MAP + search,llama8b,mimic,lab,60,19
+confirmation,MAP + search,llama8b,mimic,medication,60,9
+confirmation,MAP + search,llama8b,synthea,allergy,60,0
+confirmation,MAP + search,llama8b,synthea,lab,60,0
+confirmation,MAP + search,llama8b,synthea,medication,60,0
+confirmation,MAP + search,qwen32b,mimic,lab,60,10
+confirmation,MAP + search,qwen32b,mimic,medication,60,8
+confirmation,MAP + search,qwen32b,synthea,allergy,60,0
+confirmation,MAP + search,qwen32b,synthea,lab,60,0
+confirmation,MAP + search,qwen32b,synthea,medication,60,0
+confirmation,MAP + search,qwen7b,mimic,lab,60,15
+confirmation,MAP + search,qwen7b,mimic,medication,60,15
+confirmation,MAP + search,qwen7b,synthea,allergy,60,0
+confirmation,MAP + search,qwen7b,synthea,lab,60,0
+confirmation,MAP + search,qwen7b,synthea,medication,60,0
+confirmation,Magneto,none,mimic,lab,60,60
+confirmation,Magneto,none,mimic,medication,60,36
+confirmation,Magneto,none,synthea,allergy,60,0
+confirmation,Magneto,none,synthea,lab,60,17
+confirmation,Magneto,none,synthea,medication,60,12
+confirmation,Magneto + search,none,mimic,lab,60,0
+confirmation,Magneto + search,none,mimic,medication,60,29
+confirmation,Magneto + search,none,synthea,allergy,60,0
+confirmation,Magneto + search,none,synthea,lab,60,0
+confirmation,Magneto + search,none,synthea,medication,60,0
+main study,COMA,none,mimic,lab,80,60
+main study,COMA,none,mimic,medication,80,60
+main study,COMA,none,synthea,allergy,80,40
+main study,COMA,none,synthea,lab,80,60
+main study,COMA,none,synthea,medication,80,60
+main study,COMA + search,none,mimic,lab,80,25
+main study,COMA + search,none,mimic,medication,80,20
+main study,COMA + search,none,synthea,allergy,80,0
+main study,COMA + search,none,synthea,lab,80,0
+main study,COMA + search,none,synthea,medication,80,0
+main study,MAP,llama8b,mimic,lab,80,61
+main study,MAP,llama8b,mimic,medication,80,60
+main study,MAP,llama8b,synthea,allergy,80,19
+main study,MAP,llama8b,synthea,lab,80,18
+main study,MAP,llama8b,synthea,medication,80,16
+main study,MAP,qwen32b,mimic,lab,80,48
+main study,MAP,qwen32b,mimic,medication,80,23
+main study,MAP,qwen32b,synthea,allergy,80,9
+main study,MAP,qwen32b,synthea,lab,80,11
+main study,MAP,qwen32b,synthea,medication,80,14
+main study,MAP,qwen7b,mimic,lab,80,62
+main study,MAP,qwen7b,mimic,medication,80,56
+main study,MAP,qwen7b,synthea,allergy,80,15
+main study,MAP,qwen7b,synthea,lab,80,26
+main study,MAP,qwen7b,synthea,medication,80,20
+main study,MAP + search,llama8b,mimic,lab,80,31
+main study,MAP + search,llama8b,mimic,medication,80,15
+main study,MAP + search,llama8b,synthea,allergy,80,0
+main study,MAP + search,llama8b,synthea,lab,80,0
+main study,MAP + search,llama8b,synthea,medication,80,0
+main study,MAP + search,qwen32b,mimic,lab,80,37
+main study,MAP + search,qwen32b,mimic,medication,80,6
+main study,MAP + search,qwen32b,synthea,allergy,80,0
+main study,MAP + search,qwen32b,synthea,lab,80,0
+main study,MAP + search,qwen32b,synthea,medication,80,0
+main study,MAP + search,qwen7b,mimic,lab,80,41
+main study,MAP + search,qwen7b,mimic,medication,80,7
+main study,MAP + search,qwen7b,synthea,allergy,80,0
+main study,MAP + search,qwen7b,synthea,lab,80,0
+main study,MAP + search,qwen7b,synthea,medication,80,0
+main study,Magneto,none,mimic,lab,80,60
+main study,Magneto,none,mimic,medication,80,58
+main study,Magneto,none,synthea,allergy,80,0
+main study,Magneto,none,synthea,lab,80,14
+main study,Magneto,none,synthea,medication,80,9
+main study,Magneto + search,none,mimic,lab,80,5
+main study,Magneto + search,none,mimic,medication,80,0
+main study,Magneto + search,none,synthea,allergy,80,0
+main study,Magneto + search,none,synthea,lab,80,0
+main study,Magneto + search,none,synthea,medication,80,0
