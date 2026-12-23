@@ -101,15 +101,20 @@ python scripts/08_paper.py        # results/paper/: every table, figure and numb
 python scripts/07_report.py       # the main result tables in results/ (about 4 minutes)
 ```
 
-**Level 2: the whole analysis from the saved model outputs (about 13 hours on a CPU, Java 17; about 7 of them are the 20-draw dictionary test).**
-Search, conversion, HL7 validation, scoring, risk control, statistical tests, tables and figures, in a new folder:
+**Level 2: the whole analysis from the saved model outputs (about 13 hours on a 12-thread laptop CPU, Java 17; about 7
+of them are the 20-draw dictionary test).**
+Search, conversion, HL7 validation, scoring, risk control, statistical tests, tables and figures, in a new folder
+(`maps-fhir-guard` below is the folder of this repository):
 ```
 python run_study.py --pack --model-outputs     # run_package/dataset/project.dat, without any analysis result
 mkdir ../again && tar -xf run_package/dataset/project.dat -C ../again && cd ../again
 python run_study.py                            # the 74 analysis steps
 python ../maps-fhir-guard/scripts/09_compare.py ../maps-fhir-guard/results results   # compare every table
 ```
-On Kaggle or Colab, upload `project.dat` and run `run_study.ipynb` in a session without a GPU.
+On Kaggle or Colab, upload `project.dat` and run `run_study.ipynb` in a session without a GPU. Their CPU sessions have
+only 4 (Kaggle) or 2 (free Colab) CPU threads, so expect the analysis to take two to three times as long as on a laptop
+(an estimate) and to need several sessions; each session continues from the `results.tar.gz` of the one before, as in
+steps 6 and 7 of the Kaggle instructions below.
 
 **Level 3: everything from the beginning.**
 ```
@@ -134,7 +139,9 @@ python scripts/04g_external_table.py --build   # OMOP table
 
 ### Time and hardware for level 3
 
-The Kaggle row is measured (the time of every step is in `results/done.csv`); the other rows are estimates from it.
+The Kaggle row is measured (the time of every step is in `results/done.csv`); the other rows are estimates from it. The
+analysis column is the CPU part measured on a 12-thread laptop; on a Kaggle or Colab CPU session it takes longer (see
+level 2).
 
 | Hardware | Model runs | Qwen2.5 32B | Sessions | Analysis (CPU) |
 |---|---|---|---|---|
@@ -293,6 +300,8 @@ sample was produced with the study models. Every later change is listed here and
     Claude Opus 5.5 asked about the other 200 confirmation layouts with the same prompt (`--closed-all`; its maps are saved
     in `results/secondary/closed_confirm_more.jsonl` and reused, so a rerun needs no Claude account). MAPS, the other
     scripts and every earlier result are unchanged.
+20. **23 Dec, `08_paper.py` draws Fig. 3 in the fixed order of the paper and places the labels of Fig. 4 as in the paper**,
+    so that `results/paper/` holds exactly the figures of the paper. The numbers in both figures did not change.
 
 ### Reproducibility checks done before release
 

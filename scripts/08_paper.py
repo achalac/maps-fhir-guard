@@ -332,16 +332,18 @@ def figure_2():
 def figure_3():
     t = read("confirm/table_confirm.csv")
     wrong = t.groupby(["setup", "model"]).bad_map.sum()
-    starts = [("COMA", "none", "COMA"), *[("MAP", m, f"LLM map, {MODELS[m]}") for m in LLMS], *[("Magneto + LLM", m, f"Magneto + {MODELS[m]}") for m in LLMS], ("Magneto", "none", "Magneto")]
-    rows = sorted(((label, int(wrong[s, m]), int(wrong[s + " + search", m])) for s, m, label in starts), key=lambda r: r[1])
+    order = ("llama8b", "qwen7b", "qwen32b")
+    starts = [("COMA", "none", "COMA"), *[("MAP", m, f"LLM map, {MODELS[m]}") for m in order], *[("Magneto + LLM", m, f"Magneto + {MODELS[m]}") for m in order], ("Magneto", "none", "Magneto")]
+    rows = [(label, int(wrong[s, m]), int(wrong[s + " + search", m])) for s, m, label in starts]   # fixed order, top to bottom
     fig, ax = plt.subplots(figsize=(3.4, 2.35))
-    for y, (label, a, b) in enumerate(rows):
+    for i, (label, a, b) in enumerate(rows):
+        y = len(rows) - 1 - i
         ax.plot([b, a], [y, y], color="#cfcfcf", lw=1.4, zorder=1)
-        ax.scatter([a], [y], s=26, color=GREY, edgecolor="#666666", lw=0.5, zorder=3, label="Alone" if y == 0 else None)
-        ax.scatter([b], [y], s=26, marker="D", color=DARK, zorder=3, label="With our checks and search (MAPS)" if y == 0 else None)
+        ax.scatter([a], [y], s=26, color=GREY, edgecolor="#666666", lw=0.5, zorder=3, label="Alone" if i == 0 else None)
+        ax.scatter([b], [y], s=26, marker="D", color=DARK, zorder=3, label="With our checks and search (MAPS)" if i == 0 else None)
         ax.annotate(str(a), (a, y), xytext=(6, 0), textcoords="offset points", va="center", fontsize=6.3, color=INK)
         ax.annotate(str(b), (b, y), xytext=(-6, 0), textcoords="offset points", va="center", ha="right", fontsize=6.3, color=INK)
-    ax.set_yticks(range(len(rows)), [r[0] for r in rows])
+    ax.set_yticks(range(len(rows)), [r[0] for r in rows][::-1])
     ax.set(xlabel="Wrong maps of 300 layouts (confirmation study)", xlim=(-30, max(r[1] for r in rows) + 35))
     clean(ax, "x")
     ax.spines["left"].set_visible(False)
@@ -360,7 +362,7 @@ def figure_4():
         ax.barh(i - 0.19, correct, 0.34, color=DARK if "MAPS" in r.Index else MID)
         ax.text(valid - 1, i + 0.17, f"{valid:.1f}", va="center", ha="right", fontsize=5.6, color=INK)
         ax.text(correct - 1, i - 0.21, f"{correct:.1f}", va="center", ha="right", fontsize=5.6, color="white")
-        ax.text(101, i, f"{1000 * r.silent_error:.1f}", va="center", fontsize=6.5, color=INK)
+        ax.text(101, i + 0.02, f"{1000 * r.silent_error:.1f}", va="center", fontsize=6.5, color=INK)
     for color, label in ((GREY, "Valid FHIR"), (MID, "Correct"), (DARK, "Correct (MAPS)")):
         ax.barh(-5, 0, color=color, label=label)
     ax.set(ylim=(-0.6, len(t) - 0.4), xlim=(0, 100), xlabel="Records (%), mean of the record-level cases")
