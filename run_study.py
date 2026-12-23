@@ -342,9 +342,17 @@ class Study:
                 raise SystemExit("Java 17 or later is needed for the HL7 validator. Install it (for example Eclipse Temurin) and rerun.")
             subprocess.run("apt-get -qq update && apt-get -qq install -y openjdk-17-jre-headless", shell=True, check=True)
         jar = self.work / "tools/validator/validator_cli.jar"
-        if not jar.exists():
+        if not jar.exists():                           # downloaded under another name first, so a broken download leaves no jar
             jar.parent.mkdir(parents=True, exist_ok=True)
-            urllib.request.urlretrieve(VALIDATOR, jar)
+            part = jar.with_suffix(".part")
+            for attempt in range(3):
+                try:
+                    urllib.request.urlretrieve(VALIDATOR, part)
+                    break
+                except OSError as e:
+                    if attempt == 2:
+                        raise SystemExit(f"Could not download the HL7 validator ({e}). Check the internet connection and run again.")
+            part.replace(jar)
         if self.place != "local":                      # the working copy only; the frozen config.yaml stays as it is
             config = self.work / "config.yaml"
             config.write_text(config.read_text(encoding="utf-8").replace("workers: 1 ", "workers: 24 "), encoding="utf-8")

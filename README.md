@@ -302,6 +302,8 @@ sample was produced with the study models. Every later change is listed here and
     scripts and every earlier result are unchanged.
 20. **23 Dec, `08_paper.py` draws Fig. 3 in the fixed order of the paper and places the labels of Fig. 4 as in the paper**,
     so that `results/paper/` holds exactly the figures of the paper. The numbers in both figures did not change.
+21. **23 Dec, `run_study.py` downloads the HL7 validator under a temporary name and tries three times**, so that a broken
+    download no longer leaves a damaged file that later runs would use. No result changes.
 
 ### Reproducibility checks done before release
 
