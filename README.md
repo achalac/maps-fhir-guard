@@ -315,7 +315,8 @@ sample was produced with the study models. Every later change is listed here and
   numbers of wrong maps before (141) and after our search (5) were the same.
 - Level 2 on a clean Kaggle CPU session: every table of the main study, matchers, OMOP table, questions, records and GUARD
   was the same, apart from GUARD thresholds that differ by about 1e-16.
-- Release test on a fresh copy of this repository: Level 1 rebuilt all 22 paper tables and figures identically; the five
+- Release test on a fresh copy of this repository: Level 1 rebuilt the 14 paper tables and 4 figures identically (the PDF copies
+  of the figures differ only in their time stamp); the five
   secondary steps of change 19, rerun without a Claude account, gave byte-identical files; `--pack --fresh` starts at
   0 of 253 steps and `--pack --model-outputs` at 179 of 253.
 
