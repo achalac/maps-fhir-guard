@@ -1,8 +1,5 @@
-dictionary,bad_before,bad_after,broken,unannounced,layouts,codes_of_study_data
-100% of the codes,141,5,0,0,400,1567
-99% of the codes,141,160,91,80,400,1567
-98% of the codes,141,160,91,80,400,1567
-95% of the codes,141,160,91,80,400,1567
-90% of the codes,141,160,91,80,400,1567
-85% of the codes,141,320,179,80,400,1567
-80% of the codes,141,320,179,80,400,1567
+coverage,draws,wrong_after_median,wrong_after_min,wrong_after_max,broken_median,broken_max,draws_without_harm,draws_at_most_5_wrong,records_with_all_codes_min,records_with_all_codes_max
+99% of the codes,20,5.0,5,160,0.0,91,14,14,0.962453531598513,0.9944237918215614
+95% of the codes,20,122.5,5,240,78.5,157,3,3,0.8695167286245353,0.9568773234200744
+90% of the codes,20,199.5,80,240,125.0,157,0,0,0.7858736059479554,0.8970260223048327
+80% of the codes,20,240.0,240,320,157.0,237,0,0,0.6464684014869888,0.7620817843866171

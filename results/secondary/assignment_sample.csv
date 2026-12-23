@@ -1,0 +1,401 @@
+model,setup,dataset,type,style,draw,n,wrong,severe,flagged,wrong_fields,questions,asked_about_every_wrong_field,wrong_after_answers,bad_map
+none,Assignment,synthea,medication,original names,100,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,101,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,102,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,103,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,104,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,105,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,106,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,107,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,108,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,109,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,110,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,111,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,112,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,113,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,114,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,115,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,116,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,117,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,118,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,original names,119,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,100,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,101,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,102,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,103,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,104,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,105,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,106,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,107,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,108,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,109,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,110,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,111,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,112,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,113,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,114,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,115,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,116,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,117,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,118,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,renamed,119,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,100,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,101,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,102,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,103,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,104,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,105,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,106,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,107,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,108,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,109,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,110,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,111,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,112,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,113,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,114,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,115,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,116,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,117,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,118,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,vendor names,119,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,no names,100,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,no names,101,593,593,593,593,encounter patient,0,False,593,True
+none,Assignment,synthea,medication,no names,102,593,593,593,593,encounter patient,0,False,593,True
+none,Assignment,synthea,medication,no names,103,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,no names,104,593,593,593,593,encounter patient,0,False,593,True
+none,Assignment,synthea,medication,no names,105,593,593,593,593,encounter patient,0,False,593,True
+none,Assignment,synthea,medication,no names,106,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,no names,107,593,593,593,593,encounter patient,0,False,593,True
+none,Assignment,synthea,medication,no names,108,593,593,593,593,encounter patient,0,False,593,True
+none,Assignment,synthea,medication,no names,109,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,no names,110,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,no names,111,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,no names,112,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,no names,113,593,593,593,593,encounter patient,0,False,593,True
+none,Assignment,synthea,medication,no names,114,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,no names,115,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,no names,116,593,593,593,593,encounter patient,0,False,593,True
+none,Assignment,synthea,medication,no names,117,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,medication,no names,118,593,593,593,593,encounter patient,0,False,593,True
+none,Assignment,synthea,medication,no names,119,593,0,0,0,,0,True,0,False
+none,Assignment,synthea,lab,original names,100,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,101,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,102,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,103,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,104,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,105,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,106,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,107,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,108,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,109,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,110,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,111,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,112,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,113,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,114,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,115,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,116,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,117,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,118,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,original names,119,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,100,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,101,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,102,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,103,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,104,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,105,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,106,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,107,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,108,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,109,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,110,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,111,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,112,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,113,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,114,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,115,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,116,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,117,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,118,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,renamed,119,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,100,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,101,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,102,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,103,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,104,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,105,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,106,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,107,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,108,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,109,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,110,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,111,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,112,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,113,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,114,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,115,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,116,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,117,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,118,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,vendor names,119,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,no names,100,583,583,583,583,encounter patient,0,False,583,True
+none,Assignment,synthea,lab,no names,101,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,no names,102,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,no names,103,583,583,583,583,encounter patient,0,False,583,True
+none,Assignment,synthea,lab,no names,104,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,no names,105,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,no names,106,583,583,583,583,encounter patient,0,False,583,True
+none,Assignment,synthea,lab,no names,107,583,583,583,583,encounter patient,0,False,583,True
+none,Assignment,synthea,lab,no names,108,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,no names,109,583,583,583,583,encounter patient,0,False,583,True
+none,Assignment,synthea,lab,no names,110,583,583,583,583,encounter patient,0,False,583,True
+none,Assignment,synthea,lab,no names,111,583,583,583,583,encounter patient,0,False,583,True
+none,Assignment,synthea,lab,no names,112,583,583,583,583,encounter patient,0,False,583,True
+none,Assignment,synthea,lab,no names,113,583,583,583,583,encounter patient,0,False,583,True
+none,Assignment,synthea,lab,no names,114,583,583,583,583,encounter patient,0,False,583,True
+none,Assignment,synthea,lab,no names,115,583,583,583,583,encounter patient,0,False,583,True
+none,Assignment,synthea,lab,no names,116,583,583,583,583,encounter patient,0,False,583,True
+none,Assignment,synthea,lab,no names,117,583,583,583,583,encounter patient,0,False,583,True
+none,Assignment,synthea,lab,no names,118,583,0,0,2,,0,True,0,False
+none,Assignment,synthea,lab,no names,119,583,583,583,583,encounter patient,0,False,583,True
+none,Assignment,synthea,allergy,original names,100,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,101,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,102,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,103,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,104,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,105,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,106,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,107,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,108,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,109,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,110,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,111,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,112,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,113,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,114,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,115,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,116,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,117,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,118,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,original names,119,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,100,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,101,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,102,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,103,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,104,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,105,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,106,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,107,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,108,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,109,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,110,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,111,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,112,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,113,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,114,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,115,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,116,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,117,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,118,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,renamed,119,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,100,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,101,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,102,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,103,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,104,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,105,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,106,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,107,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,108,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,109,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,110,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,111,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,112,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,113,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,114,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,115,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,116,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,117,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,118,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,vendor names,119,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,100,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,101,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,102,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,103,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,104,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,105,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,106,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,107,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,108,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,109,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,110,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,111,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,112,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,113,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,114,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,115,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,116,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,117,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,118,250,0,0,0,,0,True,0,False
+none,Assignment,synthea,allergy,no names,119,250,0,0,0,,0,True,0,False
+none,Assignment,mimic,medication,original names,100,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,101,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,102,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,103,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,104,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,105,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,106,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,107,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,108,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,109,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,110,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,111,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,112,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,113,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,114,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,115,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,116,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,117,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,118,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,original names,119,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,100,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,101,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,102,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,103,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,104,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,105,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,106,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,107,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,108,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,109,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,110,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,111,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,112,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,113,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,114,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,115,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,116,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,117,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,118,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,renamed,119,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,100,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,101,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,102,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,103,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,104,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,105,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,106,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,107,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,108,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,109,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,110,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,111,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,112,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,113,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,114,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,115,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,116,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,117,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,118,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,vendor names,119,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,no names,100,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,no names,101,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,no names,102,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,no names,103,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,no names,104,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,no names,105,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,no names,106,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,no names,107,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,no names,108,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,no names,109,634,616,0,616,name,0,False,616,True
+none,Assignment,mimic,medication,no names,110,634,634,0,616,encounter name,0,False,634,True
+none,Assignment,mimic,medication,no names,111,634,634,0,616,encounter name,0,False,634,True
+none,Assignment,mimic,medication,no names,112,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,no names,113,634,634,0,616,encounter name,0,False,634,True
+none,Assignment,mimic,medication,no names,114,634,634,0,616,encounter name,0,False,634,True
+none,Assignment,mimic,medication,no names,115,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,no names,116,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,no names,117,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,no names,118,634,0,0,10,,0,True,0,False
+none,Assignment,mimic,medication,no names,119,634,634,0,634,code encounter,0,False,634,True
+none,Assignment,mimic,lab,original names,100,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,101,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,102,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,103,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,104,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,105,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,106,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,107,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,108,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,109,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,110,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,111,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,112,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,113,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,114,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,115,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,116,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,117,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,118,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,original names,119,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,100,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,101,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,102,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,103,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,104,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,105,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,106,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,107,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,108,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,109,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,110,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,111,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,112,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,113,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,114,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,115,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,116,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,117,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,118,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,renamed,119,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,100,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,101,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,102,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,103,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,104,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,105,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,106,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,107,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,108,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,109,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,110,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,111,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,112,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,113,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,114,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,115,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,116,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,117,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,118,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,vendor names,119,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,no names,100,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,no names,101,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,no names,102,630,32,0,42,name,0,False,32,True
+none,Assignment,mimic,lab,no names,103,630,32,0,42,name,0,False,32,True
+none,Assignment,mimic,lab,no names,104,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,no names,105,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,no names,106,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,no names,107,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,no names,108,630,32,0,42,name,0,False,32,True
+none,Assignment,mimic,lab,no names,109,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,no names,110,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,no names,111,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,no names,112,630,32,0,42,name,0,False,32,True
+none,Assignment,mimic,lab,no names,113,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,no names,114,630,32,0,42,name,0,False,32,True
+none,Assignment,mimic,lab,no names,115,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,no names,116,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,no names,117,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,no names,118,630,0,0,11,,0,True,0,False
+none,Assignment,mimic,lab,no names,119,630,0,0,11,,0,True,0,False

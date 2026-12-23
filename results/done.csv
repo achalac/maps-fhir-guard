@@ -246,3 +246,8 @@ scripts/04j_secondary.py --overlap-tests,5,0,local,no GPU
 scripts/04j_secondary.py --questions,900,0,local,no GPU
 scripts/04j_secondary.py --dictionary,2000,0,local,no GPU
 scripts/04j_secondary.py --omop,882,0,local,no GPU
+scripts/04j_secondary.py --assignment,120,0,local,no GPU
+confirm: scripts/04j_secondary.py --assignment,80,0,local,no GPU
+scripts/04j_secondary.py --assignment-tests,5,0,local,no GPU
+confirm: scripts/04j_secondary.py --closed-all,426,0,local,no GPU
+scripts/04j_secondary.py --dictionary-seeds,24359,0,local,no GPU

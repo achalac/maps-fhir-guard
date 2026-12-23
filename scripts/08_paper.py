@@ -197,14 +197,22 @@ def secondary():
         g = c[(c.study == study) & (c.setup == setup)]
         rows.append({"study": study, "method": name, **{k.replace("wrong maps, more than ", "> ").replace(" of records", ""): int(g[k].sum()) for k in limits}})
     table("table_8_cutoffs", rows)
+    d = read("secondary/dictionary_seeds_summary.csv")             # 20 random draws of the removed codes
+    table("table_10_dictionary_magneto", d.to_dict("records"))
     d = read("secondary/dictionary_magneto.csv")
     d["order"] = d.dictionary.str.extract(r"(\d+)").astype(int)
-    table("table_10_dictionary_magneto", d.sort_values("order", ascending=False).drop(columns="order").to_dict("records"))
+    table("table_10_dictionary_magneto_first_draw", d.sort_values("order", ascending=False).drop(columns="order").to_dict("records"))
     q = read("secondary/questions_magneto.csv")
     table("table_11_questions_magneto", q[q.group == "all"].to_dict("records"))
     o, s = read("secondary/overlap_tests.csv"), "list-overlap baseline"
     for r in o.itertuples():
         note(s, f"{r.study}: wrong maps MAPS / baseline / clusters better / worse / p sign", f"{r.wrong_MAPS} / {r.wrong_list_overlap} / {r.clusters_better} / {r.clusters_worse} / {r.p_sign:.2g}")
+    o, s = read("secondary/assignment_tests.csv"), "assignment baseline"
+    for r in o.itertuples():
+        note(s, f"{r.study}: wrong maps MAPS / baseline / clusters better / worse / p sign", f"{r.wrong_MAPS} / {r.wrong_assignment} / {r.clusters_better} / {r.clusters_worse} / {r.p_sign:.2g}")
+    for r in read("secondary/closed_all_tests.csv").itertuples():
+        note("closed model, 300 confirmation layouts", f"Claude {r.compared_with}: wrong maps MAPS / Claude / clusters MAPS better / worse / p sign",
+             f"{r.wrong_MAPS} / {r.wrong_other} / {r.clusters_better} / {r.clusters_worse} / {r.p_sign:.2g}")
     r = read("secondary/records_after_search.csv")
     note("record level", "layouts with more wrong records after the search", int(r["layouts with more wrong records after"].sum()))
     m = read("secondary/omop_magneto.csv")

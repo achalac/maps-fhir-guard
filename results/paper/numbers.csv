@@ -43,6 +43,10 @@ smaller dictionary,training sample: wrong before / after / broken / without a qu
 smaller dictionary,training sample: records correct after the search (%),89.2
 list-overlap baseline,main study: wrong maps MAPS / baseline / clusters better / worse / p sign,5 / 120 / 6 / 0 / 0.031
 list-overlap baseline,confirmation: wrong maps MAPS / baseline / clusters better / worse / p sign,29 / 114 / 15 / 0 / 6.1e-05
+assignment baseline,main study: wrong maps MAPS / baseline / clusters better / worse / p sign,5 / 34 / 3 / 0 / 0.25
+assignment baseline,confirmation: wrong maps MAPS / baseline / clusters better / worse / p sign,29 / 84 / 10 / 0 / 0.002
+"closed model, 300 confirmation layouts",Claude MAP: wrong maps MAPS / Claude / clusters MAPS better / worse / p sign,29 / 10 / 5 / 5 / 1
+"closed model, 300 confirmation layouts",Claude MAP + search: wrong maps MAPS / Claude / clusters MAPS better / worse / p sign,29 / 0 / 0 / 5 / 0.062
 record level,layouts with more wrong records after the search,0
 external table,Magneto start: wrong before / after / flagged / wrong after correct answers,40 / 40 / 40 / 0
 record level,tests in the table,135

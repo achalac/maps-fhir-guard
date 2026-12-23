@@ -30,13 +30,15 @@ before the first run (`docs/`).
 
 MAPS was significantly better than all eight prior methods (two-sided exact sign test on 50 clusters, Holm-adjusted
 *p* ≤ 0.0026). The differences were not significant against MAPR with Qwen2.5 32B (39 wrong maps, *p* = 0.12) or against
-the map of the closed model Claude Opus 5.5 on 100 layouts (3 against 10, *p* = 0.45). Every arm and the ablations are in
+the map of the closed model Claude Opus 5.5 on 100 layouts (3 against 10, *p* = 0.45). Asked later about all 300 layouts,
+Claude left 10 wrong maps (against 29, *p* = 1) and none after our search (`results/secondary/closed_all_tests.csv`). Every arm and the ablations are in
 `results/paper/table_6_confirmation.csv` and `table_7_ablation.csv`.
 
 All 29 remaining wrong maps are MIMIC medication tables (29 of 60 such layouts) in which the stop time of an order was read
 as its start time; the checks cannot tell these two columns apart, so MAPS asks a question about them. It asks a question on
-every MIMIC layout, right or wrong. MAPS needs the complete code list of the site: with 1% of the codes removed from the
-dictionary, the search broke correct maps (`results/secondary/dictionary_magneto.csv`).
+every MIMIC layout, right or wrong. MAPS needs the complete code list of the site: with 1% of the codes removed at random from the
+dictionary, the search broke correct maps in 6 of 20 draws, and in every draw at 90%
+(`results/secondary/dictionary_seeds_summary.csv`).
 
 Main study (1,200 layouts, three open LLMs): our search reduced wrong maps from 458 to 137 when started from the LLM maps,
 and from 141 to 5 when started from Magneto. In the nine record-level tables of the main study, MAPS with the Magneto start converted 99.9% of
@@ -82,7 +84,7 @@ records correctly, against 58.1% for Magneto alone. `RESULTS.xlsx` gives every t
 
 ## Reproducing the results
 
-`run_study.py` runs all 248 steps of the paper in order: rule-based conversion, every LLM method, the published matchers
+`run_study.py` runs all 253 steps of the paper in order: rule-based conversion, every LLM method, the published matchers
 (Magneto, COMA, Magneto with an LLM rerank), the OMOP table, the confirmation study with its ablations, the analysis and
 the secondary analyses and the paper tables. Nothing is trained. Each finished step is written to `results/done.csv` and skipped on the next run, and
 an interrupted step continues from its last saved record, so a run can be stopped and continued at any time.
@@ -99,12 +101,12 @@ python scripts/08_paper.py        # results/paper/: every table, figure and numb
 python scripts/07_report.py       # the main result tables in results/ (about 4 minutes)
 ```
 
-**Level 2: the whole analysis from the saved model outputs (about 6 hours on a CPU, Java 17).**
+**Level 2: the whole analysis from the saved model outputs (about 13 hours on a CPU, Java 17; about 7 of them are the 20-draw dictionary test).**
 Search, conversion, HL7 validation, scoring, risk control, statistical tests, tables and figures, in a new folder:
 ```
 python run_study.py --pack --model-outputs     # run_package/dataset/project.dat, without any analysis result
 mkdir ../again && tar -xf run_package/dataset/project.dat -C ../again && cd ../again
-python run_study.py                            # the 69 analysis steps
+python run_study.py                            # the 74 analysis steps
 python ../maps-fhir-guard/scripts/09_compare.py ../maps-fhir-guard/results results   # compare every table
 ```
 On Kaggle or Colab, upload `project.dat` and run `run_study.ipynb` in a session without a GPU.
@@ -136,10 +138,10 @@ The Kaggle row is measured (the time of every step is in `results/done.csv`); th
 
 | Hardware | Model runs | Qwen2.5 32B | Sessions | Analysis (CPU) |
 |---|---|---|---|---|
-| Kaggle, GPU T4 x2 (recommended) | about 38 h | yes | at least 4 of up to 10.5 h; the free quota of 30 GPU-hours a week spreads it over 2 weeks | 6–8 h |
-| Colab, 1 x T4 | about 54–56 h | no: set `WITHOUT_32B = True` | many; Colab Pro or pay-as-you-go is more practical than the free tier | 6–8 h |
-| Local, one GPU with 16 GB (e.g. RTX 4080), Linux or WSL2 | about 25–35 h (estimate) | no: use `--without-32b` | one run | 5–8 h |
-| Local, 30 GB of GPU memory or more | less than on Kaggle | yes | one run | 5–8 h |
+| Kaggle, GPU T4 x2 (recommended) | about 38 h | yes | at least 4 of up to 10.5 h; the free quota of 30 GPU-hours a week spreads it over 2 weeks | 13–15 h |
+| Colab, 1 x T4 | about 54–56 h | no: set `WITHOUT_32B = True` | many; Colab Pro or pay-as-you-go is more practical than the free tier | 13–15 h |
+| Local, one GPU with 16 GB (e.g. RTX 4080), Linux or WSL2 | about 25–35 h (estimate) | no: use `--without-32b` | one run | 12–15 h |
+| Local, 30 GB of GPU memory or more | less than on Kaggle | yes | one run | 12–15 h |
 
 Kaggle offers only T4 x2 or a P100, and vLLM does not run on the P100. Qwen2.5 32B needs 30 GB of GPU memory; without it,
 its rows can still be checked from the saved outputs at level 2.
@@ -191,11 +193,12 @@ The run can be stopped and started again with the same command. The script check
 | Table VII (ablation) | `table_7_ablation.csv` | as Table VI | `04i_confirm.py` |
 | Table VIII (other limits for a wrong map) | `table_8_cutoffs.csv` | `secondary/cutoffs.csv` | `04j_secondary.py --tables` |
 | Table IX (closed model, OMOP) | `table_9_external.csv` | `table_external.csv`, `secondary/omop_magneto.csv` | `04g_external_table.py`, `04j_secondary.py --omop` |
-| Table X (Magneto start, smaller dictionary) | `table_10_dictionary_magneto.csv` | `secondary/dictionary_magneto.csv` | `04j_secondary.py --dictionary` |
+| Table X (Magneto start, smaller dictionary, 20 draws) | `table_10_dictionary_magneto.csv`, `table_10_dictionary_magneto_first_draw.csv` | `secondary/dictionary_seeds_summary.csv`, `secondary/dictionary_seeds.csv`, `secondary/dictionary_magneto.csv` | `04j_secondary.py --dictionary-seeds`, `--dictionary` |
 | Table XI (questions) | `table_11_questions.csv`, `table_11_questions_magneto.csv` | `table_questions.csv`, `secondary/questions_magneto.csv` | `04h_question_load.py`, `04j_secondary.py --questions` |
 | Table XII, Fig. 4 (records) | `table_12_records.csv`, `figure_4_records` | `table_records_magneto.csv`, `table_records_magneto_tests.csv` | `05_score.py`, `04i_confirm.py` |
 | Table XIV (GUARD) | `table_14_guard.csv` | `guard/*_control.csv` | `06_guard.py` |
-| Section VI-E (site lists alone, table types) | `numbers.csv` | `secondary/overlap_tests.csv`, `secondary/by_type.csv`, `secondary/records_after_search.csv` | `04j_secondary.py` |
+| Section VI-E (simpler baselines, table types) | `numbers.csv` | `secondary/overlap_tests.csv`, `secondary/assignment_tests.csv`, `secondary/by_type.csv`, `secondary/records_after_search.csv` | `04j_secondary.py --overlap`, `--assignment` |
+| Section VI-C (closed model on all 300 layouts) | `numbers.csv` | `secondary/closed_all.csv`, `secondary/closed_all_tests.csv`, `secondary/closed_confirm_more.jsonl` | `04j_secondary.py --closed-all` |
 | Numbers in the text | `numbers.csv` | the files above, `table_errors.csv`, `table_gap.csv`, `table_methods.csv`, `table_dictionary*.csv`, `table_search_time.csv` | `04f_dictionary.py`, `07_report.py` and the scripts above |
 
 Tables I to III and XIII and Fig. 1 describe the methods and hold no results. Pilot runs (`results/pilot*`,
@@ -284,6 +287,12 @@ sample was produced with the study models. Every later change is listed here and
     smaller code dictionary (100% down to 80% of the codes) and the OMOP table, all with the Magneto start. MAPS, the other
     scripts and every earlier result are unchanged; `run_study.py` runs the new steps after `04h`, and `08_paper.py` makes
     the new tables (paper tables renumbered: VIII to XIV).
+19. **23 Dec, three more secondary analyses** in `scripts/04j_secondary.py`: the dictionary test repeated with 20 random
+    draws of the removed codes (`--dictionary-seeds`; the first draw is the earlier one and gave the same result), a baseline
+    that assigns columns one-to-one by the same check scores without the repeated steps of the search (`--assignment`), and
+    Claude Opus 5.5 asked about the other 200 confirmation layouts with the same prompt (`--closed-all`; its maps are saved
+    in `results/secondary/closed_confirm_more.jsonl` and reused, so a rerun needs no Claude account). MAPS, the other
+    scripts and every earlier result are unchanged.
 
 ### Reproducibility checks done before release
 
