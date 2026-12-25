@@ -2,8 +2,8 @@
 
 This repository holds the code, data and results of the paper
 
-> A. C. Aponso, R. De Silva and W. Karunathilake, "Valid Is Not Safe: Detecting and Repairing Silent Column-Mapping
-> Failures in Clinical Table-to-FHIR Conversion," submitted to *IEEE Access*.
+> A. C. Aponso, W. Karunathilake, M. Edirisooriya, L. Chandradeva and G. Poravi, "Valid Is Not Safe: Detecting and
+> Repairing Silent Column-Mapping Failures in Clinical Table-to-FHIR Conversion," submitted to *IEEE Access*.
 
 A converted record can pass the official HL7 FHIR validator and still say something different from its source. We call
 this a *silent error*. In table-to-FHIR conversion, the most damaging silent errors come from one wrong column map, which
@@ -352,4 +352,6 @@ attempt re-identification. Synthea data are synthetic.
 
 ## Citation
 
-Please cite the paper above; the full reference will be added on publication.
+Please cite the paper above; the full reference will be added on publication. `CITATION.cff` gives the same
+reference in a machine-readable form (GitHub shows it under "Cite this repository"). Release v1.0 is also archived on
+Zenodo; its DOI is given in the paper.

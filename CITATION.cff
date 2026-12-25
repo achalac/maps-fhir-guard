@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper listed under preferred-citation."
+title: "MAPS: code, data and results for 'Valid Is Not Safe: Detecting and Repairing Silent Column-Mapping Failures in Clinical Table-to-FHIR Conversion'"
+type: software
+version: "v1.0"
+date-released: "2026-12-25"
+license: MIT
+repository-code: "https://github.com/achalac/maps-fhir-guard"
+authors:
+  - given-names: "Achala Chathuranga"
+    family-names: "Aponso"
+    affiliation: "Curtin University; Nevra AI Pty Ltd"
+  - given-names: "Wathila"
+    family-names: "Karunathilake"
+    affiliation: "University of Westminster, through the Informatics Institute of Technology (IIT)"
+  - given-names: "Maninda"
+    family-names: "Edirisooriya"
+    affiliation: "Informatics Institute of Technology (IIT)"
+  - given-names: "Lakshika"
+    family-names: "Chandradeva"
+    affiliation: "Dublin City University"
+  - given-names: "Guhanathan"
+    family-names: "Poravi"
+    affiliation: "Informatics Institute of Technology (IIT)"
+keywords:
+  - FHIR
+  - schema matching
+  - data interoperability
+  - large language models
+  - silent errors
+preferred-citation:
+  type: article
+  title: "Valid Is Not Safe: Detecting and Repairing Silent Column-Mapping Failures in Clinical Table-to-FHIR Conversion"
+  journal: "IEEE Access"
+  status: submitted
+  authors:
+    - given-names: "Achala Chathuranga"
+      family-names: "Aponso"
+    - given-names: "Wathila"
+      family-names: "Karunathilake"
+    - given-names: "Maninda"
+      family-names: "Edirisooriya"
+    - given-names: "Lakshika"
+      family-names: "Chandradeva"
+    - given-names: "Guhanathan"
+      family-names: "Poravi"
