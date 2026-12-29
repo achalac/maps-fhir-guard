@@ -78,13 +78,15 @@ records correctly, against 58.1% for Magneto alone. `RESULTS.xlsx` gives every t
 ## Requirements
 
 - Python 3.12: `pip install -r requirements.txt`
-- Java 17 or later, for the HL7 FHIR validator (downloaded by the scripts)
+- Java 17 or later, for the HL7 FHIR validator (downloaded by the scripts: `validator_cli.jar` 7.0.10, SHA-256
+  `ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37`, run with `-version 4.0.1 -tx n/a`, no extra
+  profiles; errors and fatal issues count, warnings do not)
 - For the model runs only: Linux or WSL2 with an NVIDIA GPU, or Kaggle or Colab. The matchers and vLLM are installed by
   `run_study.py` in a separate environment, with pinned versions.
 
 ## Reproducing the results
 
-`run_study.py` runs all 253 steps of the paper in order: rule-based conversion, every LLM method, the published matchers
+`run_study.py` runs all 254 steps of the paper in order: rule-based conversion, every LLM method, the published matchers
 (Magneto, COMA, Magneto with an LLM rerank), the OMOP table, the confirmation study with its ablations, the analysis and
 the secondary analyses and the paper tables. Nothing is trained. Each finished step is written to `results/done.csv` and skipped on the next run, and
 an interrupted step continues from its last saved record, so a run can be stopped and continued at any time.
@@ -205,6 +207,7 @@ The run can be stopped and started again with the same command. The script check
 | Table XII, Fig. 4 (records) | `table_12_records.csv`, `figure_4_records` | `table_records_magneto.csv`, `table_records_magneto_tests.csv` | `05_score.py`, `04i_confirm.py` |
 | Table XIV (GUARD) | `table_14_guard.csv` | `guard/*_control.csv` | `06_guard.py` |
 | Section VI-E (simpler baselines, table types) | `numbers.csv` | `secondary/overlap_tests.csv`, `secondary/assignment_tests.csv`, `secondary/by_type.csv`, `secondary/records_after_search.csv` | `04j_secondary.py --overlap`, `--assignment` |
+| Section V-F (sensitivity of the cluster tests) | (text only) | `secondary/cluster_sensitivity.csv` | `04j_secondary.py --clusters` |
 | Section VI-C (closed model on all 300 layouts) | `numbers.csv` | `secondary/closed_all.csv`, `secondary/closed_all_tests.csv`, `secondary/closed_confirm_more.jsonl` | `04j_secondary.py --closed-all` |
 | Numbers in the text | `numbers.csv` | the files above, `table_errors.csv`, `table_gap.csv`, `table_methods.csv`, `table_dictionary*.csv`, `table_search_time.csv` | `04f_dictionary.py`, `07_report.py` and the scripts above |
 
@@ -304,6 +307,9 @@ sample was produced with the study models. Every later change is listed here and
     so that `results/paper/` holds exactly the figures of the paper. The numbers in both figures did not change.
 21. **23 Dec, `run_study.py` downloads the HL7 validator under a temporary name and tries three times**, so that a broken
     download no longer leaves a damaged file that later runs would use. No result changes.
+22. **29 Dec, one more secondary analysis** in `scripts/04j_secondary.py --clusters`: the cluster sign tests repeated
+    with each table type left out in turn, and with the five table types as units (`results/secondary/cluster_sensitivity.csv`).
+    It only reads the saved layout scores; MAPS, the other scripts and every earlier result are unchanged.
 
 ### Reproducibility checks done before release
 
@@ -318,7 +324,7 @@ sample was produced with the study models. Every later change is listed here and
 - Release test on a fresh copy of this repository: Level 1 rebuilt the 14 paper tables and 4 figures identically (the PDF copies
   of the figures differ only in their time stamp); the five
   secondary steps of change 19, rerun without a Claude account, gave byte-identical files; `--pack --fresh` starts at
-  0 of 253 steps and `--pack --model-outputs` at 179 of 253.
+  0 of 253 steps and `--pack --model-outputs` at 179 of 253 (release v1.0; change 22 added one step).
 
 ## Data processing decisions
 

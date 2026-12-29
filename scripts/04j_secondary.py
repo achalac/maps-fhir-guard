@@ -358,9 +358,49 @@ def assignment_tests():
     overlap_tests("assignment", "assignment")
 
 
+def clusters():
+    """Sensitivity of the cluster sign tests: leave one table type out (worst p), and the table types as units."""
+    from scipy.stats import binomtest
+    from fhirguard.stats import holm
+    sign = lambda b, w: binomtest(b, b + w).pvalue if b + w else 1.0
+    main, matchers, confirm = (pd.read_csv(MAIN / f) for f in ("table_layouts.csv", "table_matchers.csv", "confirm/table_confirm.csv"))
+    prior = [("Magneto", "none"), ("COMA", "none"), *[(s, m) for s in ("Magneto + LLM", "MAP") for m in ("qwen7b", "llama8b", "qwen32b")]]
+    families = [("main study", main, ("MAP + search", m), [("MAP", m)]) for m in ("qwen7b", "llama8b", "qwen32b")]
+    families += [("main study", matchers, ("Magneto + search", "none"), [("Magneto", "none")]),
+                 ("confirmation", confirm, ("Magneto + search", "none"), prior)]
+    rows = []
+    for study, t, ours, others in families:
+        arms = {k: g.set_index(list(INFO)).bad_map for k, g in t.groupby(["setup", "model"])}
+        part = []
+        for other in others:
+            b = arms[other]
+            a = arms[ours][b.index]
+            by = [x.groupby(["dataset", "type", "style"]).sum() for x in (a, b)]
+            types = [x.groupby(["dataset", "type"]).sum() for x in (a, b)]
+            left_out = []
+            for kind in types[0].index:
+                keep = [i for i in by[0].index if i[:2] != kind]
+                left_out.append(sign(int((by[0][keep] < by[1][keep]).sum()), int((by[0][keep] > by[1][keep]).sum())))
+            part.append({"study": study, "ours": " ".join(ours), "compared_with": " ".join(other),
+                         "clusters_better": int((by[0] < by[1]).sum()), "clusters_worse": int((by[0] > by[1]).sum()),
+                         "p_sign": sign(int((by[0] < by[1]).sum()), int((by[0] > by[1]).sum())), "p_leave_one_type_out_max": max(left_out),
+                         "types_better": int((types[0] < types[1]).sum()), "types_worse": int((types[0] > types[1]).sum()),
+                         "wrong_by_type": "; ".join(f"{d} {k}: {types[0][(d, k)]}/{types[1][(d, k)]}" for d, k in types[0].index)})
+        for k in ("p_sign", "p_leave_one_type_out_max"):
+            for row, p in zip(part, holm([r[k] for r in part])):
+                row[k + "_holm"] = p
+        rows += part
+    if len(rows) > 3:                      # the three main-study models form one family, as in Table IV
+        for k in ("p_sign", "p_leave_one_type_out_max"):
+            for row, p in zip(rows[:3], holm([r[k] for r in rows[:3]])):
+                row[k + "_holm"] = p
+    pd.DataFrame(rows).to_csv(OUT / "cluster_sensitivity.csv", index=False)
+    print(pd.DataFrame(rows).drop(columns="wrong_by_type").to_string(index=False))
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    NAMES = ("tables", "overlap", "overlap_tests", "questions", "dictionary", "dictionary_seeds", "assignment", "assignment_tests", "closed_all", "omop")
+    NAMES = ("tables", "overlap", "overlap_tests", "questions", "dictionary", "dictionary_seeds", "assignment", "assignment_tests", "closed_all", "omop", "clusters")
     for name in NAMES:
         p.add_argument(f"--{name.replace('_', '-')}", action="store_true")
     a = p.parse_args()

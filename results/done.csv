@@ -251,3 +251,4 @@ confirm: scripts/04j_secondary.py --assignment,80,0,local,no GPU
 scripts/04j_secondary.py --assignment-tests,5,0,local,no GPU
 confirm: scripts/04j_secondary.py --closed-all,426,0,local,no GPU
 scripts/04j_secondary.py --dictionary-seeds,24359,0,local,no GPU
+scripts/04j_secondary.py --clusters,12.6,0,local,no GPU

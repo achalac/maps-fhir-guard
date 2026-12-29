@@ -322,6 +322,7 @@ class Study:
         self.step(extra, "--assignment")
         self.step(extra, "--assignment", sample="confirm")
         self.step(extra, "--assignment-tests")
+        self.step(extra, "--clusters")
         self.step(extra, "--closed-all", sample="confirm")                  # reuses the saved maps of the closed model
         self.step(extra, "--omop", python=self.matcher_python)
         self.step("scripts/04e_wrong_map_validity.py")
