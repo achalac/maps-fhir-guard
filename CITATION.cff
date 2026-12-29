@@ -2,12 +2,12 @@ cff-version: 1.2.0
 message: "If you use this code or these results, please cite the paper listed under preferred-citation."
 title: "MAPS: code, data and results for 'Valid Is Not Safe: Detecting and Repairing Silent Column-Mapping Failures in Clinical Table-to-FHIR Conversion'"
 type: software
-version: "v1.0"
-date-released: "2026-12-25"
+version: "v1.1"
+date-released: "2026-12-29"
 license: MIT
 repository-code: "https://github.com/achalac/maps-fhir-guard"
 authors:
-  - given-names: "Achala Chathuranga"
+  - given-names: "Achala"
     family-names: "Aponso"
     affiliation: "Curtin University; Nevra AI Pty Ltd"
   - given-names: "Wathila"
@@ -34,7 +34,7 @@ preferred-citation:
   journal: "IEEE Access"
   status: submitted
   authors:
-    - given-names: "Achala Chathuranga"
+    - given-names: "Achala"
       family-names: "Aponso"
     - given-names: "Wathila"
       family-names: "Karunathilake"
